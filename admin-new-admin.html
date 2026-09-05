@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>New Admin - PLANT ASSET HUB</title>
+
+    <link
+        rel="stylesheet"
+        href="./admin-new-admin.css"
+    >
+</head>
+
+<body>
+
+    <!-- ================================
+         TOP BAR
+         ================================= -->
+    <header class="topbar">
+
+        <div class="topbar-inner">
+
+            <div class="brand">
+                <div class="brand-mark">PA</div>
+
+                <div class="brand-text">
+                    <span class="brand-title">
+                        PLANT ASSET HUB
+                    </span>
+
+                    <span class="brand-subtitle">
+                        Administration
+                    </span>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+
+                <button
+                    type="button"
+                    class="topbar-button"
+                    id="dashboardButton"
+                >
+                    Dashboard
+                </button>
+
+                <button
+                    type="button"
+                    class="topbar-button logout-button"
+                    id="logoutButton"
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================================
+         MAIN
+         ================================= -->
+    <main class="admin-page">
+
+        <div class="page-container">
+
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+
+                <button
+                    type="button"
+                    class="breadcrumb-link"
+                    id="breadcrumbDashboard"
+                >
+                    Admin Dashboard
+                </button>
+
+                <span class="breadcrumb-separator">
+                    /
+                </span>
+
+                <span class="breadcrumb-current">
+                    New Admin
+                </span>
+
+            </nav>
+
+
+            <!-- Page Heading -->
+            <section class="page-heading">
+
+                <div>
+                    <p class="page-eyebrow">
+                        ADMINISTRATION
+                    </p>
+
+                    <h1>
+                        Create New Admin
+                    </h1>
+
+                    <p class="page-description">
+                        Create a new administrator account for
+                        PLANT ASSET HUB.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- ================================
+                 CREATE ADMIN CARD
+                 ================================= -->
+            <section class="admin-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>
+                            New Admin Account
+                        </h2>
+
+                        <p>
+                            Enter the account details below.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="card-body">
+
+                    <!-- Key Code Notice -->
+                    <div class="key-code-notice">
+
+                        <div class="notice-icon">
+                            🔐
+                        </div>
+
+                        <div class="notice-content">
+
+                            <strong>
+                                Admin Key Code Required
+                            </strong>
+
+                            <p>
+                                A key code is required before a new
+                                administrator account can be created.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Form -->
+                    <form
+                        id="newAdminForm"
+                        autocomplete="off"
+                        novalidate
+                    >
+
+                        <!-- Username -->
+                        <div class="form-group">
+
+                            <label for="username">
+                                Username
+                                <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                placeholder="Enter admin username"
+                                autocomplete="off"
+                                maxlength="100"
+                                required
+                            >
+
+                            <small class="field-error" id="usernameError"></small>
+
+                        </div>
+
+
+                        <!-- Password -->
+                        <div class="form-group">
+
+                            <label for="password">
+                                Password
+                                <span class="required">*</span>
+                            </label>
+
+                            <div class="password-wrapper">
+
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    placeholder="Enter password"
+                                    autocomplete="new-password"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    id="passwordToggle"
+                                    aria-label="Show password"
+                                >
+                                    Show
+                                </button>
+
+                            </div>
+
+                            <small class="field-error" id="passwordError"></small>
+
+                        </div>
+
+
+                        <!-- Confirm Password -->
+                        <div class="form-group">
+
+                            <label for="confirmPassword">
+                                Confirm Password
+                                <span class="required">*</span>
+                            </label>
+
+                            <div class="password-wrapper">
+
+                                <input
+                                    type="password"
+                                    id="confirmPassword"
+                                    name="confirmPassword"
+                                    placeholder="Re-enter password"
+                                    autocomplete="new-password"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    id="confirmPasswordToggle"
+                                    aria-label="Show confirm password"
+                                >
+                                    Show
+                                </button>
+
+                            </div>
+
+                            <small
+                                class="field-error"
+                                id="confirmPasswordError"
+                            ></small>
+
+                        </div>
+
+
+                        <!-- Divider -->
+                        <div class="form-divider"></div>
+
+
+                        <!-- Key Code -->
+                        <div class="form-group">
+
+                            <label for="keyCode">
+                                Admin Key Code
+                                <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="password"
+                                id="keyCode"
+                                name="keyCode"
+                                placeholder="Enter admin key code"
+                                autocomplete="off"
+                                required
+                            >
+
+                            <small class="field-help">
+                                Enter the authorized key code to continue.
+                            </small>
+
+                            <small
+                                class="field-error"
+                                id="keyCodeError"
+                            ></small>
+
+                        </div>
+
+
+                        <!-- Form Actions -->
+                        <div class="form-actions">
+
+                            <button
+                                type="button"
+                                class="button button-secondary"
+                                id="cancelButton"
+                            >
+                                Cancel
+                            </button>
+
+                            <button
+                                type="submit"
+                                class="button button-primary"
+                                id="createAdminButton"
+                            >
+                                <span class="button-text">
+                                    Create Admin
+                                </span>
+
+                                <span
+                                    class="button-spinner"
+                                    id="buttonSpinner"
+                                    aria-hidden="true"
+                                ></span>
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================
+                 INFORMATION CARD
+                 ================================= -->
+            <section class="info-card">
+
+                <div class="info-icon">
+                    ✓
+                </div>
+
+                <div class="info-content">
+
+                    <h3>
+                        Administrator Access
+                    </h3>
+
+                    <p>
+                        New administrators will be able to access
+                        the admin panel and manage plant equipment
+                        according to the available administrator
+                        functions.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================================
+         SUCCESS MODAL
+         ================================= -->
+    <div
+        class="modal-overlay"
+        id="successModal"
+        hidden
+    >
+
+        <div
+            class="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="successTitle"
+        >
+
+            <div class="modal-icon">
+                ✓
+            </div>
+
+            <h2 id="successTitle">
+                Admin Created
+            </h2>
+
+            <p id="successMessage">
+                The new administrator account has been created
+                successfully.
+            </p>
+
+            <button
+                type="button"
+                class="button button-primary modal-button"
+                id="successCloseButton"
+            >
+                Done
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================
+         TOAST
+         ================================= -->
+    <div
+        class="toast"
+        id="toast"
+        role="alert"
+        aria-live="polite"
+    >
+
+        <span
+            class="toast-message"
+            id="toastMessage"
+        ></span>
+
+    </div>
+
+
+    <script src="./admin-new-admin.js"></script>
+
+</body>
+</html>

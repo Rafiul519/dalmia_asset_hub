@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Request changes to plant equipment information"
+    >
+
+    <title>Edit Equipment Request | PLANT ASSET HUB</title>
+
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./edit-request.css">
+</head>
+
+<body>
+
+    <!-- ========================================
+         TOP BAR
+    ========================================= -->
+
+    <header class="topbar">
+
+        <div class="topbar-inner">
+
+            <a
+                href="./index.html"
+                class="brand"
+                aria-label="PLANT ASSET HUB Home"
+            >
+
+                <span class="brand-mark" aria-hidden="true">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M12 21V10"></path>
+                        <path d="M12 10C12 6 15 3 19 3c0 4-3 7-7 7Z"></path>
+                        <path d="M12 14C12 10 9 7 5 7c0 4 3 7 7 7Z"></path>
+                    </svg>
+
+                </span>
+
+                <span class="brand-text">
+
+                    <strong>PLANT ASSET HUB</strong>
+
+                    <span>
+                        Equipment Information System
+                    </span>
+
+                </span>
+
+            </a>
+
+
+            <div class="topbar-actions">
+
+                <button
+                    type="button"
+                    class="topbar-button"
+                    id="backButton"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M19 12H5"></path>
+                        <path d="m12 19-7-7 7-7"></path>
+                    </svg>
+
+                    <span>Back</span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="topbar-button"
+                    id="adminButton"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M12 3 20 6v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6l8-3Z"></path>
+                        <path d="m8.5 12 2.2 2.2 4.8-5"></path>
+                    </svg>
+
+                    <span>Admin</span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ========================================
+         MAIN
+    ========================================= -->
+
+    <main class="request-page">
+
+        <div class="request-container">
+
+
+            <!-- ========================================
+                 BREADCRUMB
+            ========================================= -->
+
+            <nav
+                class="breadcrumb"
+                aria-label="Breadcrumb"
+            >
+
+                <a href="./index.html">
+                    Home
+                </a>
+
+                <span aria-hidden="true">/</span>
+
+                <a href="./asset-details.html">
+                    Asset Details
+                </a>
+
+                <span aria-hidden="true">/</span>
+
+                <span>
+                    Edit Request
+                </span>
+
+            </nav>
+
+
+            <!-- ========================================
+                 PAGE INTRO
+            ========================================= -->
+
+            <section class="request-intro">
+
+                <span class="request-eyebrow">
+                    EQUIPMENT CHANGE REQUEST
+                </span>
+
+                <h1 id="pageTitle">
+                    Request Equipment Update
+                </h1>
+
+                <p id="pageDescription">
+                    Submit the corrected information for review by a
+                    plant administrator.
+                </p>
+
+            </section>
+
+
+            <!-- ========================================
+                 EQUIPMENT SUMMARY
+            ========================================= -->
+
+            <section class="equipment-summary">
+
+                <div class="equipment-summary-icon">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <rect
+                            x="4"
+                            y="5"
+                            width="16"
+                            height="14"
+                            rx="2"
+                        ></rect>
+
+                        <path d="M8 9h8"></path>
+                        <path d="M8 13h5"></path>
+                        <path d="M8 17h3"></path>
+                    </svg>
+
+                </div>
+
+
+                <div class="equipment-summary-content">
+
+                    <span class="summary-label">
+                        EQUIPMENT
+                    </span>
+
+                    <strong id="equipmentName">
+                        Loading...
+                    </strong>
+
+                    <span id="equipmentTag">
+                        —
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- ========================================
+                 NOTICE
+            ========================================= -->
+
+            <div class="request-notice">
+
+                <span
+                    class="request-notice-icon"
+                    aria-hidden="true"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <circle
+                            cx="12"
+                            cy="12"
+                            r="9"
+                        ></circle>
+
+                        <path d="M12 10v6"></path>
+                        <path d="M12 7h.01"></path>
+                    </svg>
+
+                </span>
+
+
+                <div>
+
+                    <strong>
+                        Administrator approval required
+                    </strong>
+
+                    <p>
+                        Your changes will not be applied immediately.
+                        The existing equipment information will remain
+                        unchanged until an administrator approves this
+                        request.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================================
+                 REQUEST FORM
+            ========================================= -->
+
+            <form
+                id="editRequestForm"
+                class="request-form"
+                novalidate
+            >
+
+                <!-- Hidden equipment information -->
+
+                <input
+                    type="hidden"
+                    id="equipmentId"
+                    name="equipment_id"
+                >
+
+                <input
+                    type="hidden"
+                    id="requestSection"
+                    name="section"
+                >
+
+
+                <!-- ========================================
+                     DYNAMIC SECTION
+                ========================================= -->
+
+                <section
+                    class="form-card"
+                    id="sectionCard"
+                >
+
+                    <div class="form-card-header">
+
+                        <div
+                            class="form-section-icon"
+                            id="sectionIcon"
+                        >
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M12 3v18"></path>
+                                <path d="M3 12h18"></path>
+                            </svg>
+
+                        </div>
+
+
+                        <div>
+
+                            <h2 id="sectionTitle">
+                                Equipment Information
+                            </h2>
+
+                            <p id="sectionDescription">
+                                Update the information below.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ========================================
+                         POWER LOCATION FIELDS
+                    ========================================= -->
+
+                    <div
+                        class="form-grid section-fields"
+                        id="powerLocationFields"
+                        hidden
+                    >
+
+                        <div class="form-field">
+
+                            <label for="feeder">
+                                Feeder
+                            </label>
+
+                            <input
+                                type="text"
+                                id="feeder"
+                                name="feeder"
+                                autocomplete="off"
+                                placeholder="e.g. FDR-01"
+                            >
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="mcc">
+                                MCC
+                            </label>
+
+                            <input
+                                type="text"
+                                id="mcc"
+                                name="mcc"
+                                autocomplete="off"
+                                placeholder="e.g. MCC-03"
+                            >
+
+                        </div>
+
+
+                        <div class="form-field form-field-wide">
+
+                            <label for="load_center">
+                                Load Center
+                            </label>
+
+                            <input
+                                type="text"
+                                id="load_center"
+                                name="load_center"
+                                autocomplete="off"
+                                placeholder="e.g. LC-03"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ========================================
+                         SITE LOCATION FIELDS
+                    ========================================= -->
+
+                    <div
+                        class="form-grid section-fields"
+                        id="siteLocationFields"
+                        hidden
+                    >
+
+                        <div class="form-field">
+
+                            <label for="section">
+                                Section
+                            </label>
+
+                            <input
+                                type="text"
+                                id="section"
+                                name="section"
+                                autocomplete="off"
+                                placeholder="e.g. LC3"
+                            >
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="area">
+                                Area
+                            </label>
+
+                            <input
+                                type="text"
+                                id="area"
+                                name="area"
+                                autocomplete="off"
+                                placeholder="e.g. Raw Mill"
+                            >
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="building">
+                                Building
+                            </label>
+
+                            <input
+                                type="text"
+                                id="building"
+                                name="building"
+                                autocomplete="off"
+                                placeholder="e.g. Raw Mill Hopper"
+                            >
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="exact_location">
+                                Exact Location
+                            </label>
+
+                            <input
+                                type="text"
+                                id="exact_location"
+                                name="exact_location"
+                                autocomplete="off"
+                                placeholder="e.g. 21 metre"
+                            >
+
+                        </div>
+
+
+                        <div class="form-field form-field-wide">
+
+                            <label for="location_note">
+                                Location Note
+                            </label>
+
+                            <textarea
+                                id="location_note"
+                                name="location_note"
+                                placeholder="e.g. Left side"
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ========================================
+                         ELECTRICAL DETAILS FIELDS
+                    ========================================= -->
+
+                    <div
+                        class="form-grid section-fields"
+                        id="electricalFields"
+                        hidden
+                    >
+
+                        <div class="form-field">
+
+                            <label for="voltage">
+                                Voltage
+                            </label>
+
+                            <input
+                                type="text"
+                                id="voltage"
+                                name="voltage"
+                                autocomplete="off"
+                                placeholder="e.g. 415 V"
+                            >
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="power">
+                                Power
+                            </label>
+
+                            <input
+                                type="text"
+                                id="power"
+                                name="power"
+                                autocomplete="off"
+                                placeholder="e.g. 75 kW"
+                            >
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="hp">
+                                HP
+                            </label>
+
+                            <input
+                                type="text"
+                                id="hp"
+                                name="hp"
+                                autocomplete="off"
+                                placeholder="e.g. 100 HP"
+                            >
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="current">
+                                Current
+                            </label>
+
+                            <input
+                                type="text"
+                                id="current"
+                                name="current"
+                                autocomplete="off"
+                                placeholder="e.g. 120 A"
+                            >
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="ampere">
+                                Ampere
+                            </label>
+
+                            <input
+                                type="text"
+                                id="ampere"
+                                name="ampere"
+                                autocomplete="off"
+                                placeholder="e.g. 150 A"
+                            >
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="grease">
+                                Grease
+                            </label>
+
+                            <input
+                                type="text"
+                                id="grease"
+                                name="grease"
+                                autocomplete="off"
+                                placeholder="e.g. EP2"
+                            >
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="frequency">
+                                Frequency
+                            </label>
+
+                            <input
+                                type="text"
+                                id="frequency"
+                                name="frequency"
+                                autocomplete="off"
+                                placeholder="e.g. 50 Hz"
+                            >
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="rpm">
+                                RPM
+                            </label>
+
+                            <input
+                                type="text"
+                                id="rpm"
+                                name="rpm"
+                                autocomplete="off"
+                                placeholder="e.g. 1480 RPM"
+                            >
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="phase">
+                                Phase
+                            </label>
+
+                            <input
+                                type="text"
+                                id="phase"
+                                name="phase"
+                                autocomplete="off"
+                                placeholder="e.g. 3 Phase"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ========================================
+                         ADDITIONAL INFORMATION FIELDS
+                    ========================================= -->
+<!-- ========================================
+     ADDITIONAL INFORMATION FIELDS
+========================================= -->
+
+<div
+    class="form-grid section-fields"
+    id="additionalFields"
+    hidden
+>
+
+    <div class="form-field form-field-wide">
+
+        <label for="additional_note">
+            Additional Note
+        </label>
+
+        <textarea
+            id="additional_note"
+            name="additional_note"
+            placeholder="Enter additional equipment information..."
+        ></textarea>
+
+    </div>
+
+
+    <div class="form-field">
+
+        <label for="last_maintenance">
+            Last Maintenance
+        </label>
+
+        <input
+            type="text"
+            id="last_maintenance"
+            name="last_maintenance"
+            autocomplete="off"
+            placeholder="e.g. 2026-08-20"
+        >
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     ACTIONS
+========================================= -->
+
+<div class="form-actions">
+
+    <button
+        type="button"
+        class="secondary-button"
+        id="cancelButton"
+    >
+        Cancel
+    </button>
+
+
+    <button
+        type="submit"
+        class="primary-button"
+        id="submitButton"
+    >
+
+        <span class="button-text">
+            Submit Change Request
+        </span>
+
+        <span
+            class="button-spinner"
+            hidden
+            aria-hidden="true"
+        ></span>
+
+    </button>
+
+</div>
+
+</form>
+
+</div>
+
+</main>
+
+
+<!-- ========================================
+     SUCCESS MODAL
+========================================= -->
+
+<div
+    class="modal-backdrop"
+    id="successModal"
+    hidden
+>
+
+    <div
+        class="success-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="successTitle"
+    >
+
+        <div
+            class="success-icon"
+            aria-hidden="true"
+        >
+
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <path d="m5 12 4 4L19 6"></path>
+            </svg>
+
+        </div>
+
+
+        <span class="success-eyebrow">
+            REQUEST SUBMITTED
+        </span>
+
+
+        <h2 id="successTitle">
+            Change Request Submitted
+        </h2>
+
+
+        <p>
+            Your request has been sent for administrator
+            review. The existing equipment information has
+            not been changed yet.
+        </p>
+
+
+        <div class="request-code-box">
+
+            <span>
+                REQUEST CODE
+            </span>
+
+            <strong id="requestCode">
+                REQ-XXXXXXXX
+            </strong>
+
+        </div>
+
+
+        <button
+            type="button"
+            class="primary-button success-close-button"
+            id="successCloseButton"
+        >
+            Back to Asset Details
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     TOAST
+========================================= -->
+
+<div
+    class="toast"
+    id="toast"
+    hidden
+    role="status"
+    aria-live="polite"
+>
+
+    <span
+        class="toast-icon"
+        aria-hidden="true"
+    >
+
+        <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        >
+            <circle
+                cx="12"
+                cy="12"
+                r="9"
+            ></circle>
+
+            <path d="M12 10v6"></path>
+            <path d="M12 7h.01"></path>
+        </svg>
+
+    </span>
+
+
+    <span id="toastMessage">
+        Something went wrong.
+    </span>
+
+</div>
+
+
+<script src="./edit-request.js"></script>
+
+</body>
+
+</html>

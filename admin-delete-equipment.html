@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Delete Equipment | Plant Asset Hub</title>
+
+    <link
+        rel="stylesheet"
+        href="admin.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="admin-delete-equipment.css"
+    >
+
+</head>
+
+
+<body>
+
+    <main class="delete-page">
+
+
+        <!-- Header -->
+
+        <header class="page-header">
+
+            <div class="header-left">
+
+                <button
+                    type="button"
+                    id="backBtn"
+                    class="back-btn"
+                >
+                    ← Back
+                </button>
+
+
+                <div>
+
+                    <h1>
+                        Delete Equipment
+                    </h1>
+
+                    <p>
+                        Permanently remove an equipment asset
+                        from the system.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Search Equipment -->
+
+        <section
+            id="searchSection"
+            class="search-section"
+        >
+
+            <div class="search-header">
+
+                <h2>
+                    Find Equipment
+                </h2>
+
+                <p>
+                    Search by tag number, equipment name,
+                    type, feeder, MCC or area.
+                </p>
+
+            </div>
+
+
+            <div class="search-form">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    autocomplete="off"
+                    placeholder="Search equipment..."
+                >
+
+
+                <button
+                    type="button"
+                    id="searchBtn"
+                    class="search-btn"
+                >
+                    Search
+                </button>
+
+            </div>
+
+
+            <div
+                id="searchLoading"
+                class="search-state"
+                style="display: none;"
+            >
+                Searching equipment...
+            </div>
+
+
+            <div
+                id="searchError"
+                class="search-state search-error"
+                style="display: none;"
+            ></div>
+
+
+            <div
+                id="searchResults"
+                class="search-results"
+                style="display: none;"
+            ></div>
+
+        </section>
+
+
+        <!-- Loading -->
+
+        <div
+            id="loadingBox"
+            class="state-box loading-box"
+        >
+
+            <div class="loader"></div>
+
+            <p>
+                Loading equipment...
+            </p>
+
+        </div>
+
+
+        <!-- Error -->
+
+        <div
+            id="errorBox"
+            class="state-box error-box"
+            role="alert"
+        ></div>
+
+
+        <!-- Main Content -->
+
+        <section
+            id="deleteContent"
+            class="delete-content"
+            style="display: none;"
+        >
+
+
+            <!-- Warning -->
+
+            <div class="warning-card">
+
+                <div class="warning-icon">
+                    !
+                </div>
+
+
+                <div class="warning-content">
+
+                    <h2>
+                        Delete this equipment?
+                    </h2>
+
+                    <p>
+                        This action will permanently remove
+                        this equipment from the Plant Asset Hub.
+                        Please verify the information below
+                        before continuing.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Equipment Card -->
+
+            <div class="equipment-card">
+
+                <div class="equipment-card-header">
+
+                    <div>
+
+                        <span class="card-label">
+                            EQUIPMENT
+                        </span>
+
+
+                        <h2 id="equipmentName">
+                            —
+                        </h2>
+
+                    </div>
+
+
+                    <span
+                        id="equipmentStatus"
+                        class="status-badge"
+                    >
+                        —
+                    </span>
+
+                </div>
+
+
+                <div class="equipment-details">
+
+
+                    <div class="detail-item">
+
+                        <span class="detail-label">
+                            Tag Number
+                        </span>
+
+                        <strong
+                            id="tagNumber"
+                            class="detail-value"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span class="detail-label">
+                            Equipment Type
+                        </span>
+
+                        <strong
+                            id="equipmentType"
+                            class="detail-value"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span class="detail-label">
+                            Feeder
+                        </span>
+
+                        <strong
+                            id="feeder"
+                            class="detail-value"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span class="detail-label">
+                            MCC
+                        </span>
+
+                        <strong
+                            id="mcc"
+                            class="detail-value"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span class="detail-label">
+                            Location
+                        </span>
+
+                        <strong
+                            id="location"
+                            class="detail-value"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span class="detail-label">
+                            Area
+                        </span>
+
+                        <strong
+                            id="area"
+                            class="detail-value"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- Confirmation -->
+
+            <div class="confirmation-card">
+
+                <div class="confirmation-header">
+
+                    <h2>
+                        Confirm Deletion
+                    </h2>
+
+                    <p>
+                        Type the equipment tag number below
+                        to confirm that you want to delete it.
+                    </p>
+
+                </div>
+
+
+                <div class="confirm-field">
+
+                    <label for="confirmTag">
+                        Enter Tag Number
+                    </label>
+
+
+                    <input
+                        type="text"
+                        id="confirmTag"
+                        autocomplete="off"
+                        placeholder="Example: MTR-1012"
+                    >
+
+
+                    <small>
+                        Enter exactly:
+                        <strong id="requiredTag">
+                            —
+                        </strong>
+                    </small>
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <button
+                        type="button"
+                        id="cancelBtn"
+                        class="cancel-btn"
+                    >
+                        Cancel
+                    </button>
+
+
+                    <button
+                        type="button"
+                        id="deleteBtn"
+                        class="delete-btn"
+                        disabled
+                    >
+                        Delete Equipment
+                    </button>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+    <script src="admin-delete-equipment.js"></script>
+
+</body>
+
+</html>

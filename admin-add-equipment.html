@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Add Equipment - PLANT ASSET HUB</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7f9;
+            color: #17212b;
+        }
+
+        .topbar {
+            background: #ffffff;
+            border-bottom: 1px solid #e1e6ea;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: #17212b;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .brand-text h1 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .brand-text p {
+            margin: 3px 0 0;
+            color: #687581;
+            font-size: 12px;
+        }
+
+        .back-btn {
+            border: 1px solid #d8dee3;
+            background: #ffffff;
+            color: #17212b;
+            padding: 10px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 25px 20px 50px;
+        }
+
+        .heading {
+            margin-bottom: 22px;
+        }
+
+        .heading h2 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .heading p {
+            margin: 7px 0 0;
+            color: #6b7781;
+        }
+
+        .form-card {
+            background: #ffffff;
+            border: 1px solid #e0e5e8;
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            margin: 0 0 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #edf0f2;
+            font-size: 17px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #3e4c57;
+        }
+
+        .required {
+            color: #c0392b;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            border: 1px solid #ccd4da;
+            border-radius: 8px;
+            padding: 11px 12px;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            background: #ffffff;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #536777;
+        }
+
+        .message {
+            display: none;
+            border-radius: 9px;
+            padding: 13px 14px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .message.success {
+            display: block;
+            background: #eaf7ee;
+            border: 1px solid #bfe3ca;
+            color: #246b38;
+        }
+
+        .message.error {
+            display: block;
+            background: #fff0f0;
+            border: 1px solid #efc7c7;
+            color: #a02d2d;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .cancel-btn,
+        .submit-btn {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .cancel-btn {
+            background: #e9eef1;
+            color: #26343f;
+        }
+
+        .submit-btn {
+            background: #17212b;
+            color: #ffffff;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 650px) {
+            .topbar {
+                padding: 12px 14px;
+            }
+
+            .content {
+                padding: 18px 12px 35px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .form-card {
+                padding: 17px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .cancel-btn,
+            .submit-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            PA
+        </div>
+
+        <div class="brand-text">
+            <h1>PLANT ASSET HUB</h1>
+            <p>Administration</p>
+        </div>
+
+    </div>
+
+    <button
+        type="button"
+        class="back-btn"
+        id="backBtn"
+    >
+        ← Dashboard
+    </button>
+
+</header>
+
+
+<main class="content">
+
+    <div class="heading">
+        <h2>Add Equipment</h2>
+        <p>
+            Add a new equipment directly to the plant asset database.
+        </p>
+    </div>
+
+
+    <div
+        id="message"
+        class="message"
+    ></div>
+
+
+    <form id="equipmentForm">
+
+        <div class="form-card">
+
+            <h3 class="section-title">
+                Basic Information
+            </h3>
+
+            <div class="grid">
+
+                <div class="field">
+
+                    <label>
+                        Tag Number
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        name="tag_number"
+                        placeholder="e.g. MTR-1012"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Equipment Name
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        name="equipment_name"
+                        placeholder="e.g. Raw Mill Motor"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Equipment Type
+                    </label>
+
+                    <input
+                        type="text"
+                        name="equipment_type"
+                        placeholder="e.g. Motor"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Status
+                    </label>
+
+                    <select name="status">
+
+                        <option value="ACTIVE">
+                            ACTIVE
+                        </option>
+
+                        <option value="INACTIVE">
+                            INACTIVE
+                        </option>
+
+                        <option value="UNDER_MAINTENANCE">
+                            UNDER MAINTENANCE
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-card">
+
+            <h3 class="section-title">
+                Power Location
+            </h3>
+
+            <div class="grid">
+
+                <div class="field">
+
+                    <label>
+                        Feeder
+                    </label>
+
+                    <input
+                        type="text"
+                        name="feeder"
+                        placeholder="Feeder"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        MCC
+                    </label>
+
+                    <input
+                        type="text"
+                        name="mcc"
+                        placeholder="MCC"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Load Center
+                    </label>
+
+                    <input
+                        type="text"
+                        name="load_center"
+                        placeholder="Load Center"
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-card">
+
+            <h3 class="section-title">
+                Site Location
+            </h3>
+
+            <div class="grid">
+
+                <div class="field">
+
+                    <label>
+                        Section
+                    </label>
+
+                    <input
+                        type="text"
+                        name="section"
+                        placeholder="e.g. LC3"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Area
+                    </label>
+
+                    <input
+                        type="text"
+                        name="area"
+                        placeholder="e.g. Raw Mill"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Building
+                    </label>
+
+                    <input
+                        type="text"
+                        name="building"
+                        placeholder="e.g. Raw Mill Hopper"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Exact Location
+                    </label>
+
+                    <input
+                        type="text"
+                        name="exact_location"
+                        placeholder="e.g. 21 metre"
+                    >
+
+                </div>
+
+
+                <div class="field full">
+
+                    <label>
+                        Location Note
+                    </label>
+
+                    <input
+                        type="text"
+                        name="location_note"
+                        placeholder="e.g. Left side"
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-card">
+
+            <h3 class="section-title">
+                Electrical Details
+            </h3>
+
+            <div class="grid">
+
+                <div class="field">
+
+                    <label>
+                        Voltage
+                    </label>
+
+                    <input
+                        type="text"
+                        name="voltage"
+                        placeholder="e.g. 415 V"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Power
+                    </label>
+
+                    <input
+                        type="text"
+                        name="power"
+                        placeholder="e.g. 110 kW"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        HP
+                    </label>
+
+                    <input
+                        type="text"
+                        name="hp"
+                        placeholder="e.g. 150 HP"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Current
+                    </label>
+
+                    <input
+                        type="text"
+                        name="current"
+                        placeholder="Current"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Ampere
+                    </label>
+
+                    <input
+                        type="text"
+                        name="ampere"
+                        placeholder="Ampere"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Frequency
+                    </label>
+
+                    <input
+                        type="text"
+                        name="frequency"
+                        placeholder="e.g. 50 Hz"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        RPM
+                    </label>
+
+                    <input
+                        type="text"
+                        name="rpm"
+                        placeholder="e.g. 1480"
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Phase
+                    </label>
+
+                    <input
+                        type="text"
+                        name="phase"
+                        placeholder="e.g. 3 Phase"
+                    >
+
+                </div>
+
+
+                <div class="field full">
+
+                    <label>
+                        Grease
+                    </label>
+
+                    <input
+                        type="text"
+                        name="grease"
+                        placeholder="Grease information"
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-card">
+
+            <h3 class="section-title">
+                Additional Information
+            </h3>
+
+            <div class="grid">
+
+                <div class="field full">
+
+                    <label>
+                        Additional Note
+                    </label>
+
+                    <textarea
+                        name="additional_note"
+                        placeholder="Additional equipment information..."
+                    ></textarea>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        Last Maintenance
+                    </label>
+
+                    <input
+                        type="date"
+                        name="last_maintenance"
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="actions">
+
+            <button
+                type="button"
+                class="cancel-btn"
+                id="cancelBtn"
+            >
+                Cancel
+            </button>
+
+            <button
+                type="submit"
+                class="submit-btn"
+                id="submitBtn"
+            >
+                Add Equipment
+            </button>
+
+        </div>
+
+    </form>
+
+</main>
+
+
+<script>
+
+const API_BASE =
+    "https://plant-asset-api.hrafiul729.workers.dev";
+
+const TOKEN_KEY =
+    "plant_asset_token";
+
+
+const form =
+    document.getElementById("equipmentForm");
+
+const message =
+    document.getElementById("message");
+
+const submitBtn =
+    document.getElementById("submitBtn");
+
+const backBtn =
+    document.getElementById("backBtn");
+
+const cancelBtn =
+    document.getElementById("cancelBtn");
+
+
+function getToken() {
+
+    return localStorage.getItem(
+        TOKEN_KEY
+    );
+
+}
+
+
+function showMessage(
+    text,
+    type
+) {
+
+    message.textContent =
+        text;
+
+    message.className =
+        `message ${type}`;
+
+}
+
+
+function clearMessage() {
+
+    message.textContent =
+        "";
+
+    message.className =
+        "message";
+
+}
+
+
+function getFormData() {
+
+    const formData =
+        new FormData(form);
+
+    const data = {};
+
+    for (
+        const [key, value]
+        of formData.entries()
+    ) {
+
+        const cleaned =
+            String(value).trim();
+
+        if (cleaned !== "") {
+
+            data[key] =
+                cleaned;
+
+        }
+
+    }
+
+    return data;
+
+}
+
+
+async function addEquipment(
+    data
+) {
+
+    const token =
+        getToken();
+
+
+    if (!token) {
+
+        window.location.href =
+            "admin-login.html";
+
+        return;
+
+    }
+
+
+    submitBtn.disabled =
+        true;
+
+    submitBtn.textContent =
+        "Adding...";
+
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_BASE}/api/admin/equipment`,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Authorization":
+                            `Bearer ${token}`,
+
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify(data)
+                }
+            );
+
+
+        const result =
+            await response.json();
+
+
+        if (
+            response.status === 401
+        ) {
+
+            localStorage.removeItem(
+                TOKEN_KEY
+            );
+
+            window.location.href =
+                "admin-login.html";
+
+            return;
+
+        }
+
+
+        if (
+            !response.ok ||
+            !result.success
+        ) {
+
+            throw new Error(
+                result.error ||
+                "Unable to add equipment."
+            );
+
+        }
+
+
+        showMessage(
+            result.message ||
+            "Equipment added successfully.",
+            "success"
+        );
+
+
+        form.reset();
+
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+
+    } catch (error) {
+
+        showMessage(
+            error.message ||
+            "Something went wrong.",
+            "error"
+        );
+
+    } finally {
+
+        submitBtn.disabled =
+            false;
+
+        submitBtn.textContent =
+            "Add Equipment";
+
+    }
+
+}
+
+
+form.addEventListener(
+    "submit",
+    async event => {
+
+        event.preventDefault();
+
+        clearMessage();
+
+
+        const data =
+            getFormData();
+
+
+        if (!data.tag_number) {
+
+            showMessage(
+                "Tag number is required.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        if (!data.equipment_name) {
+
+            showMessage(
+                "Equipment name is required.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        await addEquipment(
+            data
+        );
+
+    }
+);
+
+
+backBtn.addEventListener(
+    "click",
+    () => {
+
+        window.location.href =
+            "admin.html";
+
+    }
+);
+
+
+cancelBtn.addEventListener(
+    "click",
+    () => {
+
+        window.location.href =
+            "admin.html";
+
+    }
+);
+
+</script>
+
+</body>
+</html>

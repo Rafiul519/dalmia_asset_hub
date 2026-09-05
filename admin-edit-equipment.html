@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Edit Equipment - PLANT ASSET HUB</title>
+
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="admin-edit-equipment.css">
+</head>
+
+<body>
+
+<div class="page">
+
+       <header class="topbar">
+        <div class="topbar-inner">
+            <a href="./index.html" class="brand" aria-label="PLANT ASSET HUB Home">
+                <span class="brand-mark" aria-hidden="true">
+                    <img src="logo.svg" alt="Plant Asset Hub Logo" class="brand-logo-img">
+                </span>
+                <span class="brand-text">
+                    <strong>PLANT ASSET HUB</strong>
+                    <span>Administration</span>
+                </span>
+            </a>
+
+            <button type="button" id="backBtn" class="back-btn">
+                ← All Equipment
+            </button>
+        </div>
+    </header>
+
+
+    <main class="content">
+
+        <div class="page-heading">
+
+            <h2>Edit Equipment</h2>
+
+            <p>
+                Update equipment information.
+            </p>
+
+        </div>
+
+
+        <div
+            id="loadingBox"
+            class="loading"
+        >
+            Loading equipment...
+        </div>
+
+
+        <div
+            id="errorBox"
+            class="error"
+            style="display: none;"
+        ></div>
+
+
+        <form
+            id="equipmentForm"
+            style="display: none;"
+        >
+
+            <input
+                type="hidden"
+                id="equipmentId"
+            >
+
+
+            <section class="form-section">
+
+                <div class="section-title">
+                    Basic Information
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="tagNumber">
+                            Tag Number
+                        </label>
+
+                        <input
+                            type="text"
+                            id="tagNumber"
+                            name="tag_number"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="equipmentName">
+                            Equipment Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="equipmentName"
+                            name="equipment_name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="equipmentType">
+                            Equipment Type
+                        </label>
+
+                        <input
+                            type="text"
+                            id="equipmentType"
+                            name="equipment_type"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="status">
+                            Status
+                        </label>
+
+                        <select
+                            id="status"
+                            name="status"
+                        >
+
+                            <option value="ACTIVE">
+                                ACTIVE
+                            </option>
+
+                            <option value="INACTIVE">
+                                INACTIVE
+                            </option>
+
+                            <option value="MAINTENANCE">
+                                MAINTENANCE
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section class="form-section">
+
+                <div class="section-title">
+                    Power Location
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="feeder">
+                            Feeder
+                        </label>
+
+                        <input
+                            type="text"
+                            id="feeder"
+                            name="feeder"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="mcc">
+                            MCC
+                        </label>
+
+                        <input
+                            type="text"
+                            id="mcc"
+                            name="mcc"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="loadCenter">
+                            Load Center
+                        </label>
+
+                        <input
+                            type="text"
+                            id="loadCenter"
+                            name="load_center"
+                        >
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section class="form-section">
+
+                <div class="section-title">
+                    Site Location
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="section">
+                            Section
+                        </label>
+
+                        <input
+                            type="text"
+                            id="section"
+                            name="section"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="area">
+                            Area
+                        </label>
+
+                        <input
+                            type="text"
+                            id="area"
+                            name="area"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="building">
+                            Building
+                        </label>
+
+                        <input
+                            type="text"
+                            id="building"
+                            name="building"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="exactLocation">
+                            Exact Location
+                        </label>
+
+                        <input
+                            type="text"
+                            id="exactLocation"
+                            name="exact_location"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group form-group-full">
+
+                        <label for="locationNote">
+                            Location Note
+                        </label>
+
+                        <textarea
+                            id="locationNote"
+                            name="location_note"
+                            rows="3"
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section class="form-section">
+
+                <div class="section-title">
+                    Electrical Details
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="voltage">
+                            Voltage
+                        </label>
+
+                        <input
+                            type="text"
+                            id="voltage"
+                            name="voltage"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="power">
+                            Power
+                        </label>
+
+                        <input
+                            type="text"
+                            id="power"
+                            name="power"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="hp">
+                            HP
+                        </label>
+
+                        <input
+                            type="text"
+                            id="hp"
+                            name="hp"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="current">
+                            Current
+                        </label>
+
+                        <input
+                            type="text"
+                            id="current"
+                            name="current"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="ampere">
+                            Ampere
+                        </label>
+
+                        <input
+                            type="text"
+                            id="ampere"
+                            name="ampere"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="grease">
+                            Grease
+                        </label>
+
+                        <input
+                            type="text"
+                            id="grease"
+                            name="grease"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="frequency">
+                            Frequency
+                        </label>
+
+                        <input
+                            type="text"
+                            id="frequency"
+                            name="frequency"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="rpm">
+                            RPM
+                        </label>
+
+                        <input
+                            type="text"
+                            id="rpm"
+                            name="rpm"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="phase">
+                            Phase
+                        </label>
+
+                        <input
+                            type="text"
+                            id="phase"
+                            name="phase"
+                        >
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section class="form-section">
+
+                <div class="section-title">
+                    Additional Information
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group form-group-full">
+
+                        <label for="additionalNote">
+                            Additional Note
+                        </label>
+
+                        <textarea
+                            id="additionalNote"
+                            name="additional_note"
+                            rows="4"
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="lastMaintenance">
+                            Last Maintenance
+                        </label>
+
+                        <input
+                            type="text"
+                            id="lastMaintenance"
+                            name="last_maintenance"
+                        >
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <div class="form-actions">
+
+                <button
+                    type="button"
+                    id="cancelBtn"
+                    class="secondary-btn"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    type="submit"
+                    id="saveBtn"
+                    class="primary-btn"
+                >
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <div
+            id="successBox"
+            class="success"
+            style="display: none;"
+        ></div>
+
+    </main>
+
+</div>
+
+
+<script src="admin-edit-equipment.js"></script>
+
+</body>
+</html>

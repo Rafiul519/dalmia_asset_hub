@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Plant Asset Hub equipment details"
+    >
+
+    <title>Asset Details | Plant Asset Hub</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         TOP BAR
+    ========================== -->
+    <header class="topbar">
+
+        <div class="topbar-inner">
+
+            <a
+                href="./index.html"
+                class="brand"
+                aria-label="Plant Asset Hub Home"
+            >
+
+                <span class="brand-mark" aria-hidden="true">
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M12 20V10"></path>
+                        <path d="M12 10C12 6.5 14.5 4 19 4c0 4.5-2.5 7-7 7"></path>
+                        <path d="M12 14c0-3.2-2.2-5.5-6.5-5.5 0 4.3 2.2 6.5 6.5 6.5"></path>
+                    </svg>
+                </span>
+
+                <span class="brand-text">
+                    <strong>PLANT ASSET HUB</strong>
+                    <small>Equipment Information System</small>
+                </span>
+
+            </a>
+
+
+            <div class="topbar-actions">
+
+                <button
+                    type="button"
+                    class="topbar-button"
+                    id="backButton"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M19 12H5"></path>
+                        <path d="m12 19-7-7 7-7"></path>
+                    </svg>
+
+                    <span>Back</span>
+                </button>
+
+
+                <button
+                    type="button"
+                    class="topbar-button"
+                    id="adminButton"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M12 3 20 7v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4Z"></path>
+                        <path d="M9.5 12 11 13.5l3.5-4"></path>
+                    </svg>
+
+                    <span>Admin</span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+    <main class="asset-page">
+
+        <div class="asset-container">
+
+
+            <!-- Breadcrumb -->
+            <nav
+                class="breadcrumb"
+                aria-label="Breadcrumb"
+            >
+
+                <a href="./index.html">
+                    Asset Search
+                </a>
+
+                <span aria-hidden="true">/</span>
+
+                <span>Asset Details</span>
+
+            </nav>
+
+
+            <!-- =========================
+                 ASSET HEADER
+            ========================== -->
+            <section
+                class="asset-header-card"
+                id="assetHeader"
+            >
+
+                <div class="asset-header-main">
+
+                    <div class="asset-header-icon">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <rect
+                                x="4"
+                                y="4"
+                                width="16"
+                                height="16"
+                                rx="2"
+                            ></rect>
+
+                            <path d="M8 8h8"></path>
+                            <path d="M8 12h8"></path>
+                            <path d="M8 16h5"></path>
+                        </svg>
+                    </div>
+
+
+                    <div class="asset-header-content">
+
+                        <div class="asset-header-label">
+                            EQUIPMENT ASSET
+                        </div>
+
+                        <h1 id="equipmentName">
+                            Equipment
+                        </h1>
+
+                        <div class="asset-header-meta">
+
+                            <span
+                                class="asset-tag-large"
+                                id="tagNumber"
+                            >
+                                —
+                            </span>
+
+                            <span
+                                class="status-badge"
+                                id="statusBadge"
+                            >
+                                ACTIVE
+                            </span>
+
+                            <span
+                                class="equipment-type"
+                                id="equipmentType"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 POWER LOCATION
+            ========================== -->
+            <section
+                class="detail-card"
+                id="powerLocationSection"
+            >
+
+                <div class="detail-card-header">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"></path>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <h2>Power Location</h2>
+                            <p>Electrical power distribution location</p>
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="section-edit-button"
+                        data-section="power-location"
+                        aria-label="Edit Power Location"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M12 20h9"></path>
+                            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path>
+                        </svg>
+                    </button>
+
+                </div>
+
+
+                <div class="detail-grid">
+
+                    <div class="detail-item">
+
+                        <span class="detail-label">
+                            Feeder
+                        </span>
+
+                        <strong
+                            class="detail-value"
+                            id="feederValue"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span class="detail-label">
+                            MCC
+                        </span>
+
+                        <strong
+                            class="detail-value"
+                            id="mccValue"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span class="detail-label">
+                            Load Center
+                        </span>
+
+                        <strong
+                            class="detail-value"
+                            id="loadCenterValue"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="section-empty"
+                    id="powerLocationEmpty"
+                    hidden
+                >
+
+                    <p>
+                        No power location information available.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="add-details-button"
+                        data-section="power-location"
+                    >
+                        <span>+</span>
+                        Add Details
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 SITE LOCATION
+            ========================== -->
+            <section
+                class="detail-card"
+                id="siteLocationSection"
+            >
+
+                <div class="detail-card-header">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"></path>
+                                <circle
+                                    cx="12"
+                                    cy="9"
+                                    r="2.5"
+                                ></circle>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <h2>Site Location</h2>
+                            <p>Physical location within the plant</p>
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="section-edit-button"
+                        data-section="site-location"
+                        aria-label="Edit Site Location"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M12 20h9"></path>
+                            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path>
+                        </svg>
+                    </button>
+
+                </div>
+
+
+                <div class="detail-grid">
+
+                    <div class="detail-item">
+
+                        <span class="detail-label">
+                            Section
+                        </span>
+
+                        <strong
+                            class="detail-value"
+                            id="sectionValue"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span class="detail-label">
+                            Area
+                        </span>
+
+                        <strong
+                            class="detail-value"
+                            id="areaValue"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span class="detail-label">
+                            Building
+                        </span>
+
+                        <strong
+                            class="detail-value"
+                            id="buildingValue"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span class="detail-label">
+                            Exact Location
+                        </span>
+
+                        <strong
+                            class="detail-value"
+                            id="exactLocationValue"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item detail-item-wide">
+
+                        <span class="detail-label">
+                            Location Note
+                        </span>
+
+                        <strong
+                            class="detail-value"
+                            id="locationNoteValue"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="section-empty"
+                    id="siteLocationEmpty"
+                    hidden
+                >
+
+                    <p>
+                        No site location information available.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="add-details-button"
+                        data-section="site-location"
+                    >
+                        <span>+</span>
+                        Add Details
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 ELECTRICAL DETAILS
+            ========================== -->
+                     <!-- =========================
+                 ELECTRICAL DETAILS
+            ========================== -->
+            <section
+                class="detail-card"
+                id="electricalSection"
+            >
+
+                <div class="detail-card-header">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M7 3v8"></path>
+                                <path d="M17 3v8"></path>
+                                <path d="M4 7h6"></path>
+                                <path d="M14 7h6"></path>
+                                <path d="M7 11v10"></path>
+                                <path d="M17 11v10"></path>
+                                <path d="M4 17h6"></path>
+                                <path d="M14 17h6"></path>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <h2>Electrical Details</h2>
+                            <p>Electrical and motor specifications</p>
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="section-edit-button"
+                        data-section="electrical"
+                        aria-label="Edit Electrical Details"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M12 20h9"></path>
+                            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1-1 4 4-1Z"></path>
+                        </svg>
+                    </button>
+
+                </div>
+
+                <div class="detail-grid">
+
+                    <div class="detail-item">
+                        <span class="detail-label">Voltage</span>
+                        <strong class="detail-value" id="voltageValue">—</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">Power</span>
+                        <strong class="detail-value" id="powerValue">—</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">HP</span>
+                        <strong class="detail-value" id="hpValue">—</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">Current</span>
+                        <strong class="detail-value" id="currentValue">—</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">Ampere</span>
+                        <strong class="detail-value" id="ampereValue">—</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">Grease</span>
+                        <strong class="detail-value" id="greaseValue">—</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">Frequency</span>
+                        <strong class="detail-value" id="frequencyValue">—</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">RPM</span>
+                        <strong class="detail-value" id="rpmValue">—</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">Phase</span>
+                        <strong class="detail-value" id="phaseValue">—</strong>
+                    </div>
+
+                </div>
+
+                <div
+                    class="section-empty"
+                    id="electricalEmpty"
+                    hidden
+                >
+
+                    <p>
+                        No electrical information available.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="add-details-button"
+                        data-section="electrical"
+                    >
+                        <span>+</span>
+                        Add Details
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 ADDITIONAL INFORMATION
+            ========================== -->
+            <section
+                class="detail-card"
+                id="additionalSection"
+            >
+
+                <div class="detail-card-header">
+
+                    <div class="section-heading">
+
+                        <div class="section-icon">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <circle
+                                    cx="12"
+                                    cy="12"
+                                    r="9"
+                                ></circle>
+
+                                <path d="M12 11v5"></path>
+                                <path d="M12 8h.01"></path>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <h2>Additional Information</h2>
+                            <p>Other useful equipment information</p>
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="section-edit-button"
+                        data-section="additional"
+                        aria-label="Edit Additional Information"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M12 20h9"></path>
+                            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1-1 4 4-1Z"></path>
+                        </svg>
+                    </button>
+
+                </div>
+
+                <div class="detail-grid">
+
+                    <div class="detail-item detail-item-wide">
+
+                        <span class="detail-label">
+                            Additional Note
+                        </span>
+
+                        <strong
+                            class="detail-value detail-value-normal"
+                            id="additionalNoteValue"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <span class="detail-label">
+                            Last Maintenance
+                        </span>
+
+                        <strong
+                            class="detail-value"
+                            id="lastMaintenanceValue"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div
+                    class="section-empty"
+                    id="additionalEmpty"
+                    hidden
+                >
+
+                    <p>
+                        No additional information available.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="add-details-button"
+                        data-section="additional"
+                    >
+                        <span>+</span>
+                        Add Details
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 USER NOTICE
+            ========================== -->
+            <div class="asset-notice">
+
+                <div class="asset-notice-icon">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <circle
+                            cx="12"
+                            cy="12"
+                            r="9"
+                        ></circle>
+
+                        <path d="M12 11v5"></path>
+                        <path d="M12 8h.01"></path>
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <strong>
+                        Need to update equipment information?
+                    </strong>
+
+                    <p>
+                        Use the pencil icon beside a section to
+                        submit an update request. Changes will be
+                        reviewed by an administrator before they
+                        are applied.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         LOADING OVERLAY
+    ========================== -->
+    <div
+        class="loading-overlay"
+        id="loadingOverlay"
+        hidden
+        aria-hidden="true"
+    >
+
+        <div class="loading-box">
+
+            <div
+                class="loading-spinner"
+                aria-hidden="true"
+            ></div>
+
+            <span>
+                Loading equipment...
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         TOAST
+    ========================== -->
+    <div
+        class="toast"
+        id="toast"
+        hidden
+        role="status"
+        aria-live="polite"
+    >
+
+        <span
+            class="toast-icon"
+            aria-hidden="true"
+        >
+
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <circle
+                    cx="12"
+                    cy="12"
+                    r="9"
+                ></circle>
+
+                <path d="M12 11v5"></path>
+                <path d="M12 8h.01"></path>
+            </svg>
+
+        </span>
+
+        <span id="toastMessage">
+            Something went wrong.
+        </span>
+
+    </div>
+
+
+    <script src="./asset-details.js"></script>
+
+</body>
+</html>

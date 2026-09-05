@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="PLANT ASSET HUB - Fast and simple plant equipment asset finder"
+    >
+
+    <meta name="theme-color" content="#0b1724">
+
+    <title>PLANT ASSET HUB</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         APP
+    ========================== -->
+
+    <div class="app">
+
+        <!-- =========================
+             HEADER
+        ========================== -->
+
+        <header class="topbar">
+
+            <div class="brand">
+
+               <div class="brand-mark" aria-hidden="true">
+    <img src="logo.png" alt="Logo" class="brand-logo-img">
+</div>
+
+
+                <div class="brand-text">
+                    <h1>DALMIA ASSET HUB</h1>
+                    <p>Equipment Information System</p>
+                </div>
+
+            </div>
+
+            <button
+                class="admin-button"
+                id="adminButton"
+                type="button"
+                aria-label="Open admin login"
+            >
+                <span class="admin-icon" aria-hidden="true">
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M20 21a8 8 0 0 0-16 0"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </span>
+
+                <span>Admin</span>
+            </button>
+
+        </header>
+<!-- ========================================
+     RESTRICTED NOTICE TICKER
+========================================= -->
+<div class="marquee-wrapper">
+    <div class="marquee-content">
+        <span>Kuch equipment ki information abhi available nahi ho sakti. Agar koi data missing ya galat mile, to please Add/Update Request bhejein. Aapka chhota sa contribution kisi ka kaam aasaan bana sakta hai. ⚡<sup class="power-title">-Admin</sup> </span>
+    </div>
+</div>
+
+        <!-- =========================
+             MAIN
+        ========================== -->
+
+        <main class="main-content">
+
+            <!-- HERO / SEARCH -->
+
+            <section class="search-section">
+
+                <div class="section-label">
+                    <span class="status-dot"></span>
+                    PLANT EQUIPMENT SEARCH
+                </div>
+
+                <h2>
+                    Find your equipment
+                    <span>instantly.</span>
+                </h2>
+
+                <p class="search-description">
+                    Search by tag number, equipment name, MCC,
+                    location or other equipment information.
+                </p>
+
+
+                <!-- SEARCH BOX -->
+
+                <div class="search-wrapper">
+
+                    <div class="search-box">
+
+                        <span class="search-icon" aria-hidden="true">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <circle cx="11" cy="11" r="7"></circle>
+                                <path d="m20 20-4-4"></path>
+                            </svg>
+                        </span>
+
+                        <input
+                            id="searchInput"
+                            type="search"
+                            placeholder="Search Tag, Equipment, MCC..."
+                            autocomplete="off"
+                            spellcheck="false"
+                            aria-label="Search equipment"
+                        >
+
+                        <button
+                            id="clearSearch"
+                            class="clear-search"
+                            type="button"
+                            aria-label="Clear search"
+                            hidden
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                            >
+                                <path d="M6 6l12 12"></path>
+                                <path d="M18 6 6 18"></path>
+                            </svg>
+                        </button>
+
+                        <button
+                            id="searchButton"
+                            class="search-button"
+                            type="button"
+                        >
+                            Search
+                        </button>
+
+                    </div>
+
+                    <div
+                        id="searchHint"
+                        class="search-hint"
+                    >
+                        <span>Example:</span>
+                        <button
+                            type="button"
+                            class="example-tag"
+                            data-search-example="362BC1"
+                        >
+                            362BC1
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 SEARCH RESULTS
+            ========================== -->
+           <div class="results-container">
+            
+            
+            <section
+                id="resultsSection"
+                class="results-section"
+                hidden
+            >
+
+                <div class="results-header">
+
+                    <div>
+                        <p class="results-eyebrow">
+                            SEARCH RESULTS
+                        </p>
+
+                        <h3 id="resultsTitle">
+                            Equipment
+                        </h3>
+                    </div>
+
+                    <span
+                        id="resultsCount"
+                        class="results-count"
+                    >
+                        0 results
+                    </span>
+
+                </div>
+
+
+                <div
+                    id="resultsList"
+                    class="results-list"
+                >
+                    <!-- Results generated by app.js -->
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 EMPTY STATE
+            ========================== -->
+
+            <section
+                id="emptyState"
+                class="empty-state"
+                hidden
+            >
+
+                <div class="empty-icon">
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="m20 20-4-4"></path>
+                        <path d="M8.5 11h5"></path>
+                    </svg>
+                </div>
+
+                <h3>No equipment found</h3>
+
+                <p>
+                    We couldn't find equipment matching your search.
+                    Try another tag, equipment name or MCC.
+                </p>
+
+            </section>
+            
+               </div>
+
+            <!-- =========================
+                 ADD EQUIPMENT REQUEST
+            ========================== -->
+
+            <section class="request-section">
+
+                <div class="request-card">
+
+                    <div class="request-content">
+
+                        <div class="request-icon">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="M12 5v14"></path>
+                                <path d="M5 12h14"></path>
+                            </svg>
+                        </div>
+
+                        <div>
+
+                            <p class="request-label">
+                                EQUIPMENT NOT FOUND?
+                            </p>
+
+                            <h3>
+                                Request new equipment
+                            </h3>
+
+                            <p>
+                               Please Submit add equipment information.
+                               
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <button
+                        id="addRequestButton"
+                        class="request-button"
+                        type="button"
+                    >
+                        <span>Add Equipment</span>
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="M5 12h14"></path>
+                            <path d="m13 6 6 6-6 6"></path>
+                        </svg>
+                    </button>
+
+                </div>
+
+            </section>
+                        <!-- =========================
+                 My Experince
+            ========================== -->
+
+<fieldset class="experience-box">
+    <legend class="experience-title">Dev. Note</legend>
+    
+    <p class="experience-text">
+        Hey, I’m Rafiul! This project is something I’m genuinely proud of. I’ve built it with 26K+ lines of clean code and a fast, reliable backend to keep everything smooth and responsive.
+    </p>
+
+    <p class="experience-text">
+        I designed this platform to make equipment searching easier and faster for electricians and new visitors. If this tool saves you even a little time, don’t forget to give me a <strong>‘Shabash’!</strong>⚡
+    </p>
+
+    <div class="experience-signature">
+        — <strong>Rafiul</strong><sup>(The Electrician & Developer)</sup>
+    </div>
+</fieldset>
+
+            <!-- =========================
+                 QUICK INFORMATION
+            ========================== -->
+
+            <section class="info-section">
+
+                <div class="info-item">
+
+                    <span class="info-icon">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <rect
+                                x="3"
+                                y="4"
+                                width="18"
+                                height="16"
+                                rx="2"
+                            ></rect>
+
+                            <path d="M8 9h8"></path>
+                            <path d="M8 13h5"></path>
+                        </svg>
+                    </span>
+
+                    <div>
+                        <strong>Search</strong>
+                        <span>Find equipment quickly</span>
+                    </div>
+
+                </div>
+
+
+                <div class="info-divider"></div>
+
+
+                <div class="info-item">
+
+                    <span class="info-icon">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"></path>
+                            <path d="m9 12 2 2 4-4"></path>
+                        </svg>
+                    </span>
+
+                    <div>
+                        <strong>Verified</strong>
+                        <span>Admin approved information</span>
+                    </div>
+
+                </div>
+
+
+                <div class="info-divider"></div>
+
+
+                <div class="info-item">
+
+                    <span class="info-icon">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"></path>
+                            <path d="M12 7v5l3 2"></path>
+                        </svg>
+                    </span>
+
+                    <div>
+                        <strong>Always available</strong>
+                        <span>Fast plant information access</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- =========================
+             FOOTER
+        ========================== -->
+
+        <footer class="footer">
+
+            <span>
+                DALMIA ASSET HUB
+            </span>
+
+            <span class="footer-separator">
+                •
+            </span>
+
+            <span>
+                Equipment Information System
+            </span>
+
+        </footer>
+
+    </div>
+
+
+    <!-- =========================
+         LOADING OVERLAY
+    ========================== -->
+
+    <div
+        id="loadingOverlay"
+        class="loading-overlay"
+        hidden
+        aria-hidden="true"
+    >
+
+        <div class="loading-box">
+
+            <div class="loading-spinner"></div>
+
+            <span>
+                Searching equipment...
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         TOAST
+    ========================== -->
+
+    <div
+        id="toast"
+        class="toast"
+        role="status"
+        aria-live="polite"
+        hidden
+    >
+        <span id="toastMessage"></span>
+    </div>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script src="./app.js" defer></script>
+
+</body>
+</html>

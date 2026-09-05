@@ -1,0 +1,851 @@
+/* =========================================
+   TOPBAR BASE & GLASSMORPHISM
+========================================= */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+    box-shadow: 0 4px 16px -2px rgba(11, 23, 36, 0.03);
+}
+
+.topbar-inner {
+    width: 100%;             /* Poori width cover karega */
+    max-width: 100%;         /* Agar pehle 1200px lock tha toh use hata kar 100% karein */
+    padding: 12px 20px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Dono ko opposite side phenk dega */
+}
+
+
+/* BRAND LOGO & TITLE */
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    user-select: none;
+}
+
+.brand-mark {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--surface, #ffffff);
+    border: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+
+    transition: transform 160ms ease, box-shadow 160ms ease;
+    overflow: hidden;
+}
+
+.brand:hover .brand-mark {
+    transform: scale(1.04);
+    box-shadow: 0 4px 10px rgba(11, 23, 36, 0.07);
+}
+
+.brand-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 4px;
+    display: block;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-text strong {
+    color: var(--navy, #0f172a);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+}
+
+.brand-text span {
+    color: var(--text-soft, #64748b);
+    font-size: 11px;
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+/* =========================================
+   ADMIN ACTIONS
+========================================= */
+.admin-top-actions {
+    margin-left: auto;       /* Brand ke baad bachi saari jagah push karke ise right corner mein bitha dega */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Admin Name Badge */
+.admin-user {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+
+    background: var(--green-soft, rgba(16, 185, 129, 0.1));
+    color: var(--green-dark, #047857);
+
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    border-radius: 6px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+/* Logout Action Button */
+.logout-btn {
+    height: 34px;
+    padding: 0 14px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #b91c1c; /* Soft Alert Red */
+    background: rgba(15, 23, 42, 0.90) !important; 
+
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.logout-btn:hover {
+    background: #1e293b;
+    border-color: #f87171;
+    transform: translateY(-1px);
+}
+
+.logout-btn:active {
+    transform: translateY(0);
+}
+
+
+/* ========================================
+   ADMIN DASHBOARD
+======================================== */
+
+.admin-page {
+    min-height: calc(100vh - 76px);
+    padding: 42px 20px 60px;
+}
+
+.admin-container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+
+/* ========================================
+   TOP ACTIONS
+======================================== */
+
+.admin-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.admin-user {
+    color: #dce5ea;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.topbar-button {
+    min-height: 36px;
+    padding: 8px 14px;
+
+    background: transparent;
+    border: 1px solid #40515d;
+    border-radius: 7px;
+
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.topbar-button:hover {
+    background: #1c2b37;
+    border-color: #61727d;
+}
+
+.topbar-button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+
+/* ========================================
+   PAGE HEADER
+======================================== */
+
+.admin-page-header {
+    margin-bottom: 42px;
+}
+
+.admin-eyebrow,
+.section-eyebrow {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #16745a;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+}
+
+.admin-page-header h1 {
+    margin: 0;
+
+    color: #0b1724;
+
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.admin-page-header p {
+    margin: 10px 0 0;
+
+    color: #65727d;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   ADMIN SECTION
+======================================== */
+
+.admin-section {
+    margin-bottom: 42px;
+}
+
+.admin-section-heading {
+    margin-bottom: 18px;
+}
+
+.admin-section-heading h2 {
+    margin: 0;
+
+    color: #0b1724;
+
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: 800;
+}
+
+.admin-section-heading p {
+    margin: 7px 0 0;
+
+    color: #65727d;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   ACTION CARD GRID
+======================================== */
+
+.admin-card-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+
+/* ========================================
+   ACTION CARD
+======================================== */
+
+.admin-action-card {
+    position: relative;
+
+    width: 100%;
+    min-height: 118px;
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    padding: 20px;
+
+    background: #ffffff;
+
+    border: 1px solid #dce4e9;
+    border-radius: 13px;
+
+    color: inherit;
+    font-family: inherit;
+    text-align: left;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 14px rgba(11, 23, 36, 0.04);
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.admin-action-card:hover {
+    border-color: #a9cabe;
+
+    box-shadow:
+        0 8px 22px rgba(11, 23, 36, 0.08);
+
+    transform: translateY(-2px);
+}
+
+.admin-action-card:focus-visible {
+    outline: 2px solid #16745a;
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   ACTION ICON
+======================================== */
+
+.admin-action-icon {
+    width: 48px;
+    height: 48px;
+
+    flex: 0 0 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e8f4ef;
+    border-radius: 11px;
+
+    color: #16745a;
+}
+
+.admin-action-icon svg {
+    width: 23px;
+    height: 23px;
+
+    display: block;
+}
+
+
+/* ========================================
+   ACTION CONTENT
+======================================== */
+
+.admin-action-content {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    padding-right: 28px;
+}
+
+.admin-action-content strong {
+    color: #0b1724;
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.admin-action-content span {
+    color: #687781;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   ACTION ARROW
+======================================== */
+
+.admin-action-arrow {
+    position: absolute;
+
+    right: 18px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #91a0a8;
+
+    font-size: 20px;
+    font-weight: 400;
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.admin-action-card:hover .admin-action-arrow {
+    color: #16745a;
+    transform:
+        translate(3px, -50%);
+}
+
+
+/* ========================================
+   DANGER CARD
+======================================== */
+
+.danger-card .admin-action-icon {
+    background: #fff1ef;
+    color: #b54a3c;
+}
+
+.danger-card:hover {
+    border-color: #e3b9b2;
+}
+
+.danger-card:hover .admin-action-arrow {
+    color: #b54a3c;
+}
+
+
+/* ========================================
+   REQUEST FEATURE CARD
+======================================== */
+
+.admin-feature-card {
+    width: 100%;
+    min-height: 100px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 20px 22px;
+
+    background: #ffffff;
+
+    border: 1px solid #dce4e9;
+    border-radius: 13px;
+
+    color: inherit;
+    font-family: inherit;
+    text-align: left;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 14px rgba(11, 23, 36, 0.04);
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.admin-feature-card:hover {
+    border-color: #a9cabe;
+
+    box-shadow:
+        0 8px 22px rgba(11, 23, 36, 0.08);
+
+    transform: translateY(-2px);
+}
+
+.admin-feature-card:focus-visible {
+    outline: 2px solid #16745a;
+    outline-offset: 3px;
+}
+
+.admin-feature-icon {
+    width: 50px;
+    height: 50px;
+
+    flex: 0 0 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e8f4ef;
+    color: #16745a;
+
+    border-radius: 11px;
+}
+
+.admin-feature-icon svg {
+    width: 24px;
+    height: 24px;
+
+    display: block;
+}
+
+.admin-feature-content {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    padding-right: 30px;
+}
+
+.admin-feature-content strong {
+    color: #0b1724;
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.admin-feature-content span {
+    color: #687781;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.admin-feature-arrow {
+    position: absolute;
+
+    right: 20px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #91a0a8;
+
+    font-size: 20px;
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.admin-feature-card:hover .admin-feature-arrow {
+    color: #16745a;
+    transform:
+        translate(3px, -50%);
+}
+
+
+/* ========================================
+   ACCOUNT GRID
+======================================== */
+
+.admin-account-grid {
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+}
+
+
+/* ========================================
+   BOTTOM ACTIONS
+======================================== */
+
+.admin-bottom-actions {
+    padding-top: 4px;
+
+    border-top: 1px solid #dce4e9;
+
+    display: flex;
+    justify-content: flex-end;
+
+    padding-top: 22px;
+}
+
+
+/* ========================================
+   LOADING OVERLAY
+======================================== */
+
+.loading-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 2000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(11, 23, 36, 0.45);
+}
+
+.loading-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 18px 22px;
+
+    background: #ffffff;
+
+    border-radius: 11px;
+
+    color: #0b1724;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    box-shadow:
+        0 12px 35px rgba(11, 23, 36, 0.2);
+}
+
+.loading-spinner {
+    width: 20px;
+    height: 20px;
+
+    box-sizing: border-box;
+
+    border: 2px solid #d6e2dd;
+    border-top-color: #16745a;
+
+    border-radius: 50%;
+
+    animation:
+        adminSpin 0.75s linear infinite;
+}
+
+@keyframes adminSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ========================================
+   TOAST
+======================================== */
+
+.toast {
+    position: fixed;
+
+    right: 20px;
+    bottom: 20px;
+
+    z-index: 2500;
+
+    max-width:
+        min(380px, calc(100vw - 40px));
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 15px;
+
+    background: #0b1724;
+
+    border: 1px solid #263744;
+    border-radius: 10px;
+
+    color: #ffffff;
+
+    font-size: 13px;
+    line-height: 1.4;
+
+    box-shadow:
+        0 10px 30px rgba(11, 23, 36, 0.2);
+
+    opacity: 0;
+    transform: translateY(10px);
+
+    transition:
+        opacity 0.18s ease,
+        transform 0.18s ease;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast-icon {
+    width: 18px;
+    height: 18px;
+
+    flex: 0 0 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.toast-icon svg {
+    width: 18px;
+    height: 18px;
+
+    display: block;
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 700px) {
+
+    .admin-page {
+        min-height: calc(100vh - 68px);
+        padding: 30px 15px 45px;
+    }
+
+    .admin-page-header {
+        margin-bottom: 32px;
+    }
+
+    .admin-page-header h1 {
+        font-size: 27px;
+    }
+
+    .admin-card-grid,
+    .admin-account-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-section {
+        margin-bottom: 34px;
+    }
+
+    .admin-top-actions {
+        gap: 8px;
+    }
+
+    .admin-user {
+        display: none;
+    }
+
+    .admin-action-card {
+        min-height: 105px;
+        padding: 17px;
+    }
+
+    .admin-feature-card {
+        min-height: 96px;
+        padding: 17px;
+    }
+
+    .admin-bottom-actions {
+        justify-content: stretch;
+    }
+
+    .admin-bottom-actions .secondary-button {
+        width: 100%;
+    }
+
+    .toast {
+        right: 15px;
+        bottom: 15px;
+
+        max-width:
+            calc(100vw - 30px);
+    }
+
+}
+
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 420px) {
+
+    .admin-page {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .admin-page-header h1 {
+        font-size: 24px;
+    }
+
+    .admin-action-card {
+        gap: 12px;
+    }
+
+    .admin-action-icon {
+        width: 43px;
+        height: 43px;
+        flex-basis: 43px;
+    }
+
+    .admin-action-icon svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .admin-action-content span {
+        font-size: 11px;
+    }
+
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .admin-action-card,
+    .admin-feature-card,
+    .topbar-button,
+    .admin-action-arrow,
+    .admin-feature-arrow,
+    .toast {
+        transition: none;
+    }
+
+    .loading-spinner {
+        animation: none;
+    }
+
+}

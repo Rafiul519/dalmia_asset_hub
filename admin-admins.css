@@ -1,0 +1,545 @@
+
+
+/* =========================================
+   ADMIN LIST PAGE
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+[hidden] {
+    display: none !important;
+}
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+
+    --text: #172033;
+    --muted: #64748b;
+
+    --border: #e5e7eb;
+    --background: #f5f7fb;
+    --white: #ffffff;
+
+    --success: #15803d;
+    --success-bg: #dcfce7;
+
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+
+/* =========================================
+   TOP BAR
+   ========================================= */
+
+.admin-topbar {
+    width: 100%;
+    min-height: 72px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 32px;
+
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.back-button,
+.logout-button,
+.refresh-button,
+#errorState button {
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.back-button {
+    padding: 9px 15px;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    background: var(--white);
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.back-button:hover {
+    background: #f8fafc;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.brand-title {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+
+.brand-subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.logout-button {
+    padding: 9px 17px;
+
+    border-radius: 8px;
+
+    background: var(--danger-bg);
+    color: var(--danger);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.logout-button:hover {
+    background: #fecaca;
+}
+
+
+/* =========================================
+   MAIN PAGE
+   ========================================= */
+
+.admin-page {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+
+    padding: 42px 0 60px;
+}
+
+
+/* =========================================
+   PAGE HEADER
+   ========================================= */
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+    margin-bottom: 26px;
+}
+
+.page-header h1 {
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 750;
+}
+
+.page-header p {
+    margin-top: 7px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.admin-count-card {
+    min-width: 145px;
+
+    padding: 17px 20px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+}
+
+.count-label {
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.count-value {
+    display: block;
+
+    margin-top: 3px;
+
+    color: var(--primary);
+
+    font-size: 25px;
+    line-height: 1.2;
+    font-weight: 750;
+}
+
+
+/* =========================================
+   ADMIN LIST CARD
+   ========================================= */
+
+.admin-list-card {
+    overflow: hidden;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    box-shadow: var(--shadow);
+}
+
+.card-header {
+    min-height: 78px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 18px 22px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.card-header h2 {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.card-header p {
+    margin-top: 3px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+.refresh-button {
+    padding: 9px 15px;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    background: var(--white);
+    color: var(--text);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.refresh-button:hover {
+    background: #f8fafc;
+}
+
+.refresh-button:active,
+.back-button:active,
+.logout-button:active,
+#errorState button:active {
+    transform: translateY(1px);
+}
+
+
+/* =========================================
+   TABLE
+   ========================================= */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    min-width: 650px;
+}
+
+.admin-table th {
+    padding: 14px 20px;
+
+    background: #f8fafc;
+
+    color: #475569;
+
+    border-bottom: 1px solid var(--border);
+
+    text-align: left;
+    white-space: nowrap;
+
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+}
+
+.admin-table td {
+    padding: 17px 20px;
+
+    border-bottom: 1px solid #eef1f5;
+
+    color: var(--text);
+
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-table tbody tr:hover {
+    background: #fafbfc;
+}
+
+.admin-table th:first-child,
+.admin-table td:first-child {
+    width: 65px;
+
+    text-align: center;
+    color: var(--muted);
+}
+
+.admin-table td:nth-child(2) {
+    font-weight: 650;
+}
+
+.admin-table td:nth-child(3),
+.admin-table td:nth-child(4) {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* =========================================
+   STATUS
+   ========================================= */
+
+.admin-status {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 10px;
+
+    border-radius: 999px;
+
+    background: var(--success-bg);
+    color: var(--success);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   STATE BOXES
+   ========================================= */
+
+.state-box {
+    min-height: 260px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 40px 20px;
+
+    text-align: center;
+}
+
+.state-box h3 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.state-box p {
+    max-width: 420px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.error-state h3 {
+    color: var(--danger);
+}
+
+#errorState button {
+    margin-top: 8px;
+
+    padding: 9px 16px;
+
+    border-radius: 8px;
+
+    background: var(--primary);
+    color: var(--white);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#errorState button:hover {
+    background: var(--primary-dark);
+}
+
+
+/* =========================================
+   LOADING
+   ========================================= */
+
+.loading-spinner {
+    width: 30px;
+    height: 30px;
+
+    border: 3px solid #dbe3ef;
+    border-top-color: var(--primary);
+
+    border-radius: 50%;
+
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================
+   TOAST
+   ========================================= */
+
+.toast {
+    position: fixed;
+
+    right: 24px;
+    bottom: 24px;
+
+    max-width: 360px;
+
+    padding: 12px 17px;
+
+    background: #172033;
+    color: var(--white);
+
+    border-radius: 9px;
+
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    z-index: 1000;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 700px) {
+
+    .admin-topbar {
+        min-height: 64px;
+        padding: 0 16px;
+    }
+
+    .topbar-left {
+        gap: 12px;
+    }
+
+    .brand-title {
+        font-size: 14px;
+    }
+
+    .brand-subtitle {
+        font-size: 10px;
+    }
+
+    .back-button,
+    .logout-button {
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+
+    .admin-page {
+        width: min(100% - 24px, 1180px);
+        padding: 28px 0 40px;
+    }
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .page-header h1 {
+        font-size: 23px;
+    }
+
+    .admin-count-card {
+        width: 100%;
+    }
+
+    .card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .refresh-button {
+        width: 100%;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 13px 14px;
+    }
+
+    .toast {
+        right: 12px;
+        bottom: 12px;
+        left: 12px;
+
+        max-width: none;
+    }
+}

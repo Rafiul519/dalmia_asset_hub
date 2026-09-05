@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Plant Asset Hub equipment details"
+    >
+
+    <title>Asset Details | Plant Asset Hub</title>
+
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./asset-details.css">
+</head>
+
+<body>
+
+    <!-- =========================================
+         TOP BAR
+         ========================================= -->
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <a
+                href="./index.html"
+                class="brand"
+                aria-label="Plant Asset Hub Home"
+            >
+               <div class="brand-mark" aria-hidden="true">
+    <img src="logo.png" alt="Logo" class="brand-logo-img">
+</div>
+
+
+                <span class="brand-text">
+                    <span class="brand-title">
+                        DALMIA ASSET HUB
+                    </span>
+
+                    <span class="brand-subtitle">
+                        Equipment Information System
+                    </span>
+                </span>
+            </a>
+
+        </div>
+
+
+        <div class="topbar-right">
+
+            <button
+                type="button"
+                class="topbar-button"
+                id="backButton"
+            >
+                <span class="button-icon">←</span>
+                <span>Back</span>
+            </button>
+
+            <button
+                type="button"
+                class="topbar-button"
+                id="adminButton"
+            >
+                <span class="button-icon">⚙</span>
+                <span>Admin</span>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================
+         MAIN CONTENT
+         ========================================= -->
+
+    <main class="asset-page">
+
+        <div class="asset-container">
+
+            <!-- Breadcrumb -->
+
+            <nav
+                class="breadcrumb"
+                aria-label="Breadcrumb"
+            >
+                <a href="./index.html">
+                    Asset Search
+                </a>
+
+                <span>/</span>
+
+                <span>
+                    Asset Details
+                </span>
+            </nav>
+
+
+            <!-- =====================================
+                 LOADING STATE
+                 ===================================== -->
+
+            <section
+                class="state-card loading-state"
+                id="loadingState"
+            >
+
+                <div class="loading-spinner"></div>
+
+                <p>
+                    Loading equipment details...
+                </p>
+
+            </section>
+
+
+            <!-- =====================================
+                 ERROR STATE
+                 ===================================== -->
+
+            <section
+                class="state-card error-state"
+                id="errorState"
+                hidden
+            >
+
+                <div class="state-icon">
+                    !
+                </div>
+
+                <h2>
+                    Unable to Load Asset
+                </h2>
+
+                <p id="errorMessage">
+                    Equipment information could not be loaded.
+                </p>
+
+                <div class="state-actions">
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        id="backToSearchButton"
+                    >
+                        Back to Search
+                    </button>
+
+                    <button
+                        type="button"
+                        class="primary-button"
+                        id="retryButton"
+                    >
+                        Try Again
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 ASSET CONTENT
+                 ===================================== -->
+
+            <div
+                class="asset-content"
+                id="assetContent"
+                hidden
+            >
+
+                <!-- =================================
+                     ASSET HEADER
+                     ================================= -->
+
+                <section class="asset-header-card">
+
+                    <div class="asset-header-main">
+
+                        <div class="asset-tag-label">
+                            ASSET TAG
+                        </div>
+
+                        <h1
+                            class="asset-tag-number"
+                            id="tagNumber"
+                        >
+                            —
+                        </h1>
+
+                        <p
+                            class="asset-name"
+                            id="equipmentName"
+                        >
+                            —
+                        </p>
+
+                    </div>
+
+
+                    <div class="asset-header-meta">
+
+                        <div class="meta-item">
+
+                            <span class="meta-label">
+                                Equipment Type
+                            </span>
+
+                            <span
+                                class="meta-value"
+                                id="equipmentType"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+
+                        <div class="meta-item">
+
+                            <span class="meta-label">
+                                Status
+                            </span>
+
+                            <span
+                                class="status-badge"
+                                id="equipmentStatus"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     POWER LOCATION
+                     ================================= -->
+
+                <section
+                    class="detail-card"
+                    data-section="power-location"
+                >
+
+                    <div class="detail-card-header">
+
+                        <div class="detail-title-group">
+
+                            <div class="section-icon">
+                                ⚡
+                            </div>
+
+                            <div>
+
+                                <h2>
+                                    Power Location
+                                </h2>
+
+                                <p>
+                                    Electrical power connection details
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            class="section-edit-button"
+                            data-section="power-location"
+                            aria-label="Request edit for Power Location"
+                        >
+                            ✎
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="detail-grid"
+                        id="powerLocationDetails"
+                    >
+
+                        <div class="detail-item">
+
+                            <span class="detail-label">
+                                Feeder
+                            </span>
+
+                            <span
+                                class="detail-value"
+                                data-field="feeder"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span class="detail-label">
+                                MCC
+                            </span>
+
+                            <span
+                                class="detail-value"
+                                data-field="mcc"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span class="detail-label">
+                                Load Center
+                            </span>
+
+                            <span
+                                class="detail-value"
+                                data-field="load_center"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="missing-details"
+                        id="powerLocationMissing"
+                        hidden
+                    >
+
+                        <span>
+                            No power location information available.
+                        </span>
+
+                        <button
+                            type="button"
+                            class="add-details-button"
+                            data-section="power-location"
+                        >
+                            + Add Details
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     SITE LOCATION
+                     ================================= -->
+
+                <section
+                    class="detail-card"
+                    data-section="site-location"
+                >
+
+                    <div class="detail-card-header">
+
+                        <div class="detail-title-group">
+
+                            <div class="section-icon">
+                                📍
+                            </div>
+
+                            <div>
+
+                                <h2>
+                                    Site Location
+                                </h2>
+
+                                <p>
+                                    Physical plant location
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            class="section-edit-button"
+                            data-section="site-location"
+                            aria-label="Request edit for Site Location"
+                        >
+                            ✎
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="detail-grid"
+                        id="siteLocationDetails"
+                    >
+
+                        <div class="detail-item">
+
+                            <span class="detail-label">
+                                Section
+                            </span>
+
+                            <span
+                                class="detail-value"
+                                data-field="section"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span class="detail-label">
+                                Area
+                            </span>
+
+                            <span
+                                class="detail-value"
+                                data-field="area"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span class="detail-label">
+                                Building
+                            </span>
+
+                            <span
+                                class="detail-value"
+                                data-field="building"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span class="detail-label">
+                                Exact Location
+                            </span>
+
+                            <span
+                                class="detail-value"
+                                data-field="exact_location"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+
+                        <div class="detail-item detail-item-wide">
+
+                            <span class="detail-label">
+                                Location Note
+                            </span>
+
+                            <span
+                                class="detail-value"
+                                data-field="location_note"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="missing-details"
+                        id="siteLocationMissing"
+                        hidden
+                    >
+
+                        <span>
+                            No site location information available.
+                        </span>
+
+                        <button
+                            type="button"
+                            class="add-details-button"
+                            data-section="site-location"
+                        >
+                            + Add Details
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     ELECTRICAL DETAILS
+                     ================================= -->
+
+                          <!-- =================================
+                     ELECTRICAL DETAILS
+                     ================================= -->
+
+                <section
+                    class="detail-card"
+                    data-section="electrical-details"
+                >
+
+                    <div class="detail-card-header">
+
+                        <div class="detail-title-group">
+
+                            <div class="section-icon">
+                                🔌
+                            </div>
+
+                            <div>
+                                <h2>
+                                    Electrical Details
+                                </h2>
+
+                                <p>
+                                    Motor and electrical specifications
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="section-edit-button"
+                            data-section="electrical-details"
+                            aria-label="Request edit for Electrical Details"
+                        >
+                            ✎
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="detail-grid"
+                        id="electricalDetails"
+                    >
+
+                        <div class="detail-item">
+
+                            <span class="detail-label">
+                                Voltage
+                            </span>
+
+                            <span
+                                class="detail-value"
+                                data-field="voltage"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span class="detail-label">
+                                Power
+                            </span>
+
+                            <span
+                                class="detail-value"
+                                data-field="power"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span class="detail-label">
+                                HP
+                            </span>
+
+                            <span
+                                class="detail-value"
+                                data-field="hp"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span class="detail-label">
+                                Current
+                            </span>
+
+                            <span
+                                class="detail-value"
+                                data-field="current"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span class="detail-label">
+                                Ampere
+                            </span>
+
+                            <span
+                                class="detail-value"
+                                data-field="ampere"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span class="detail-label">
+                                Grease
+                            </span>
+
+                            <span
+                                class="detail-value"
+                                data-field="grease"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span class="detail-label">
+                                Frequency
+                            </span>
+
+                            <span
+                                class="detail-value"
+                                data-field="frequency"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span class="detail-label">
+                                RPM
+                            </span>
+
+                            <span
+                                class="detail-value"
+                                data-field="rpm"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span class="detail-label">
+                                Phase
+                            </span>
+
+                            <span
+                                class="detail-value"
+                                data-field="phase"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="missing-details"
+                        id="electricalDetailsMissing"
+                        hidden
+                    >
+
+                        <span>
+                            No electrical information available.
+                        </span>
+
+                        <button
+                            type="button"
+                            class="add-details-button"
+                            data-section="electrical-details"
+                        >
+                            + Add Details
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     ADDITIONAL INFORMATION
+                     ================================= -->
+
+                <section
+                    class="detail-card"
+                    data-section="additional-information"
+                >
+
+                    <div class="detail-card-header">
+
+                        <div class="detail-title-group">
+
+                            <div class="section-icon">
+                                ℹ
+                            </div>
+
+                            <div>
+                                <h2>
+                                    Additional Information
+                                </h2>
+
+                                <p>
+                                    Other available equipment information
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="section-edit-button"
+                            data-section="additional-information"
+                            aria-label="Request edit for Additional Information"
+                        >
+                            ✎
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="detail-grid"
+                        id="additionalDetails"
+                    >
+
+                        <div class="detail-item detail-item-wide">
+
+                            <span class="detail-label">
+                                Additional Note
+                            </span>
+
+                            <span
+                                class="detail-value"
+                                data-field="additional_note"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+
+                        <div class="detail-item">
+
+                            <span class="detail-label">
+                                Last Maintenance
+                            </span>
+
+                            <span
+                                class="detail-value"
+                                data-field="last_maintenance"
+                            >
+                                —
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="missing-details"
+                        id="additionalDetailsMissing"
+                        hidden
+                    >
+
+                        <span>
+                            No additional information available.
+                        </span>
+
+                        <button
+                            type="button"
+                            class="add-details-button"
+                            data-section="additional-information"
+                        >
+                            + Add Details
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     REQUEST INFORMATION
+                     ================================= -->
+
+                <div class="request-info">
+
+                    <span class="request-info-icon">
+                        ✎
+                    </span>
+
+                    <p>
+                        Need to correct or add equipment information?
+                        Use the edit button for the relevant section.
+                        Your change will be submitted to a
+                        administrator for approval.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================================
+         TOAST
+         ========================================= -->
+
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+        hidden
+    >
+
+        <span
+            class="toast-icon"
+            id="toastIcon"
+        >
+            !
+        </span>
+
+        <span id="toastMessage"></span>
+
+    </div>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+         ========================================= -->
+
+    <script src="./asset-details_1.js"></script>
+
+</body>
+</html>   

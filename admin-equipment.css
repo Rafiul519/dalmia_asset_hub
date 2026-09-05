@@ -1,0 +1,255 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    color: #1f2937;
+}
+
+.page-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 18px 24px;
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.header-subtitle {
+    margin: 6px 0 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    flex: 1;
+    min-width: 240px;
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    height: 46px;
+    padding: 0 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    font-size: 15px;
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: #2563eb;
+}
+
+.btn {
+    height: 46px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+}
+
+.btn-secondary {
+    background: #ffffff;
+    color: #374151;
+    border: 1px solid #d1d5db;
+}
+
+.btn-secondary:hover {
+    background: #f9fafb;
+}
+
+.btn-add {
+    background: #16a34a;
+    color: #ffffff;
+}
+
+.btn-add:hover {
+    background: #15803d;
+}
+
+.table-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+
+.table-wrapper {
+    width: 100%;
+    max-height: 650px;       /* Table ki height fix kar di */
+    overflow-y: auto;        /* 10+ rows aane par vertical scrollbar chalega */
+    overflow-x: auto;        /* Mobile ya chhote screen par table cut hone se bachayega */
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.equipment-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.equipment-table th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #f9fafb;     /* Background zaroori hai taaki rows peeche se na dikhein */
+    color: #374151;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+}
+
+.equipment-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.equipment-row {
+    cursor: pointer;
+}
+
+.equipment-row:hover {
+    background: #f9fafb;
+}
+
+.tag-number {
+    font-weight: 700;
+    color: #2563eb;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-inactive {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-other {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.loading {
+    padding: 40px 20px;
+    text-align: center;
+    color: #6b7280;
+}
+
+.empty-state {
+    padding: 50px 20px;
+    text-align: center;
+    color: #6b7280;
+}
+
+.error-state {
+    padding: 30px 20px;
+    text-align: center;
+    color: #b91c1c;
+}
+
+.error-message {
+    margin-bottom: 14px;
+}
+
+.toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    max-width: 350px;
+    padding: 13px 16px;
+    background: #111827;
+    color: #ffffff;
+    border-radius: 8px;
+    font-size: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    display: none;
+    z-index: 1000;
+}
+
+.toast.show {
+    display: block;
+}
+
+@media (max-width: 700px) {
+    .page-header {
+        padding: 16px;
+    }
+
+    .page-container {
+        padding: 16px;
+    }
+
+    .header-title {
+        font-size: 20px;
+    }
+
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box {
+        min-width: 100%;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
