@@ -168,7 +168,7 @@ async function performSearch() {
 
 
         const results = Array.isArray(data.results)
-            ? data.results.slice(0, 5)
+            ? data.results.slice(0, 20)
             : [];
 
 
