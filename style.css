@@ -622,6 +622,10 @@ border: 1px solid var(--border);
 .results-container {
     width: 100%;
     min-height: 150px;
+    max-height: 400px;
+    overflow-y: auto;        /* Jyada content aane par andar hi vertical scroll hoga */
+    overflow-x: auto;        /* Chhoti screen par table cut hone se bachayega */
+    scroll-behavior: smooth;
     position: relative;
     box-sizing: border-box;
 
@@ -800,8 +804,13 @@ border: 1px solid var(--border);
     font-weight: 800;
 
     letter-spacing: 0.04em;
-}
 
+    /* Text bada hone par bahar jane ke bajaye ... ho jayega */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+}
 
 .asset-name {
     margin-top: 4px;
@@ -824,19 +833,20 @@ border: 1px solid var(--border);
 
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;      /* Wrap hokar container todne se bachayega */
     gap: 5px 8px;
 
     color: var(--text-soft);
 
     font-size: 11px;
+    overflow: hidden;
 }
-
 
 .asset-meta span {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    max-width: 100%;
 }
 
 
