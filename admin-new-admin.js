@@ -12,7 +12,7 @@ const API_BASE_URL =
    FRONTEND KEY CODE
    ========================================= */
 
-const ADMIN_KEY_CODE = "Rafiul78901@";
+const ADMIN_KEY_CODE = "781314";
 
 
 /* =========================================
