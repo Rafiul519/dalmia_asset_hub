@@ -253,3 +253,89 @@ body {
         width: 100%;
     }
 }
+
+
+/* ========================================
+   IMPORT MODAL
+======================================== */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 24, 39, 0.55);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.modal-box {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-title {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.modal-text {
+    margin: 0 0 16px;
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.import-preview,
+.import-result {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f3f4f6;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.import-result.has-errors {
+    background: #fef2f2;
+}
+
+.import-result ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    max-height: 160px;
+    overflow-y: auto;
+    font-size: 13px;
+}
+
+.import-mode {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.import-mode label {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    cursor: pointer;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    }
