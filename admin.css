@@ -849,3 +849,38 @@
     }
 
 }
+
+/* ========================================
+   PENDING BADGE + KEYBOARD FOCUS
+======================================== */
+
+.pending-badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    color: #c2410c;
+    font-size: 12px;
+    font-weight: 700;
+    vertical-align: middle;
+}
+
+.pending-badge[hidden] {
+    display: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+
+/* Username chip: text was light-on-light and hard to read */
+.admin-top-actions .admin-user {
+    color: #047857;
+    font-size: 12px;
+}

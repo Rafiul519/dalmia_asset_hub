@@ -338,4 +338,99 @@ body {
 .btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+}
+
+
+/* ========================================
+   BACK LINK + PAGINATION
+======================================== */
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.page-info {
+    min-width: 110px;
+    text-align: center;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pagination .btn {
+    height: 40px;
+}
+
+
+/* Mobile: keep the toolbar compact instead of one tall column */
+@media (max-width: 700px) {
+
+    .toolbar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px;
     }
+
+    .toolbar .btn {
+        width: auto;
+        flex: 1 1 calc(50% - 5px);
+    }
+
+    .pagination {
+        gap: 8px;
+    }
+
+    .pagination .btn {
+        width: auto;
+        padding: 0 12px;
+    }
+
+    .page-info {
+        min-width: 0;
+        font-size: 13px;
+    }
+}
+
+
+/* ========================================
+   COMPACT ROW ACTIONS
+======================================== */
+
+.equipment-table td:last-child {
+    white-space: nowrap;
+}
+
+.equipment-table .btn {
+    width: auto;
+    height: 34px;
+    padding: 0 14px;
+    font-size: 13px;
+}
+
+.equipment-table .btn + .btn {
+    margin-left: 6px;
+}
+
+
+/* Only 10 rows per page now, so the table no longer needs its own
+   vertical scroll (it was cutting off the last rows). */
+.table-wrapper {
+    max-height: none;
+}

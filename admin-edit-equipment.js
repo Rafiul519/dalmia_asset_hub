@@ -202,6 +202,26 @@ function hideMessages() {
 
 
 /* =========================================
+   BACK TARGET
+   Go back to the equipment list if the person came from it,
+   otherwise to the dashboard.
+   ========================================= */
+
+function backTarget() {
+
+    if (
+        /admin-equipment\.html/.test(
+            document.referrer
+        )
+    ) {
+        return "admin-equipment.html";
+    }
+
+    return "admin.html";
+}
+
+
+/* =========================================
    BACK BUTTON
    ========================================= */
 
@@ -211,8 +231,7 @@ if (backBtn) {
         "click",
         () => {
 
-            window.location.href =
-                "admin.html";
+            window.location.href = backTarget();
 
         }
     );
@@ -225,8 +244,7 @@ if (cancelBtn) {
         "click",
         () => {
 
-            window.location.href =
-                "admin.html";
+            window.location.href = backTarget();
 
         }
     );

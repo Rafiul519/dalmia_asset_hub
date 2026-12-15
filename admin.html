@@ -79,15 +79,20 @@
 
                 <div>
 
-                    <h1>
-                        WELCOME 
-                    </h1>
-                    
-<span class="admin-eyebrow">
-                        ADMINISTOR
+                    <span class="admin-eyebrow">
+                        ADMINISTRATOR
                     </span>
-                    
-               </div>
+
+                    <h1>
+                        Welcome, <span id="welcomeName">Admin</span>
+                    </h1>
+
+                    <p>
+                        Manage equipment, review requests and
+                        administrator accounts.
+                    </p>
+
+                </div>
 
             </section>
 
@@ -103,7 +108,7 @@
                     <div>
 
                         <h2>
-                            Equipment Management——
+                            Equipment Management
                         </h2>
 
                     </div>
@@ -244,8 +249,7 @@
                             </strong>
 
                             <span>
-                                Update existing equipment
-                                information directly.
+                                Find equipment in the list, then open it to edit.
                             </span>
 
                         </span>
@@ -374,6 +378,7 @@
 
                         <strong>
                             Review Requests
+                            <span class="pending-badge" id="pendingBadge" hidden></span>
                         </strong>
 
                         <span>
@@ -477,6 +482,55 @@
                     <button
                         type="button"
                         class="admin-action-card"
+                        data-action="admin-list"
+                    >
+
+                        <span
+                            class="admin-action-icon"
+                            aria-hidden="true"
+                        >
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="M4 5h16v14H4z"></path>
+                                <path d="M8 9h8"></path>
+                                <path d="M8 13h6"></path>
+                                <path d="M8 17h4"></path>
+                            </svg>
+
+                        </span>
+
+                        <span class="admin-action-content">
+
+                            <strong>
+                                Admin List
+                            </strong>
+
+                            <span>
+                                View all registered administrator accounts.
+                            </span>
+
+                        </span>
+
+                        <span
+                            class="admin-action-arrow"
+                            aria-hidden="true"
+                        >
+                            →
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="admin-action-card"
                         data-action="change-password"
                     >
 
@@ -516,60 +570,11 @@
                             <strong>
                                 Change Password
                             </strong>
-                               <span>
+
+                            <span>
                                 Change your administrator
                                 account password.
                             </span>
-                            
-                            
-                            <button
-    type="button"
-    class="admin-action-card"
-    data-action="admin-list"
->
-
-    <span
-        class="admin-action-icon"
-        aria-hidden="true"
-    >
-
-        <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-        >
-            <path d="M4 5h16v14H4z"></path>
-            <path d="M8 9h8"></path>
-            <path d="M8 13h6"></path>
-            <path d="M8 17h4"></path>
-        </svg>
-
-    </span>
-
-    <span class="admin-action-content">
-
-        <strong>
-            Admin List
-        </strong>
-
-        <span>
-            View all registered administrator accounts.
-        </span>
-
-    </span>
-
-    <span
-        class="admin-action-arrow"
-        aria-hidden="true"
-    >
-        →
-    </span>
-
-</button>
-
 
                         </span>
 

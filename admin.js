@@ -5,6 +5,13 @@ const API_BASE_URL =
 const adminUsername =
     document.getElementById("adminUsername");
 
+const welcomeName =
+    document.getElementById("welcomeName");
+
+const pendingBadge =
+    document.getElementById("pendingBadge");
+
+
 const logoutButton =
     document.getElementById("logoutButton");
 
@@ -229,6 +236,18 @@ async function checkAdminSession() {
 
         }
 
+
+        if (welcomeName) {
+
+            welcomeName.textContent =
+                data.admin.username ||
+                "Admin";
+
+        }
+
+
+        loadPendingCount();
+
     } catch (error) {
 
         console.error(error);
@@ -280,7 +299,7 @@ function handleAction(action) {
         case "edit-equipment":
 
             window.location.href =
-                "./admin-edit-equipment.html";
+                "./admin-equipment.html";
 
             break;
 
@@ -335,6 +354,60 @@ function handleAction(action) {
 
     }
 
+}
+
+
+/* ========================================
+   PENDING REQUESTS COUNT
+======================================== */
+
+async function loadPendingCount() {
+
+    if (!pendingBadge) {
+        return;
+    }
+
+    try {
+
+        const response =
+            await adminFetch(
+                `${API_BASE_URL}/api/admin/requests?status=PENDING`,
+                {
+                    method: "GET"
+                }
+            );
+
+        const data =
+            await parseResponse(
+                response
+            );
+
+        if (
+            !response.ok ||
+            !data.success
+        ) {
+            return;
+        }
+
+        const count =
+            Array.isArray(data.requests)
+                ? data.requests.length
+                : Number(data.count) || 0;
+
+        if (count > 0) {
+
+            pendingBadge.textContent =
+                `${count} pending`;
+
+            pendingBadge.hidden = false;
+
+        }
+
+    } catch (error) {
+
+        // The badge is optional; ignore errors.
+        console.error(error);
+    }
 }
 
 

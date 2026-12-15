@@ -45,6 +45,31 @@ const toast =
 const tableWrapper =
     document.getElementById("tableWrapper");
 
+/* ========================================
+   PAGINATION STATE
+======================================== */
+
+const PAGE_SIZE = 10;
+
+let currentPage = 1;
+let activeQuery = "";
+let serverPaged = false;
+let fallbackResults = null;
+
+const paginationBar =
+    document.getElementById("pagination");
+
+const prevPageButton =
+    document.getElementById("prevPageButton");
+
+const nextPageButton =
+    document.getElementById("nextPageButton");
+
+const pageInfo =
+    document.getElementById("pageInfo");
+
+const STATE_KEY = "plant_asset_equipment_list";
+
 function getToken() {
     return localStorage.getItem(TOKEN_KEY);
 }
@@ -104,6 +129,8 @@ function showEmpty() {
     tableWrapper.style.display = "none";
     errorState.style.display = "none";
     emptyState.style.display = "block";
+
+    hidePagination();
 
     resultCount.textContent = "0 equipment found";
 }
@@ -174,7 +201,120 @@ function showToast(message) {
 }
 
 
-async function loadEquipment() {
+function hidePagination() {
+
+    if (paginationBar) {
+        paginationBar.style.display = "none";
+    }
+}
+
+
+function updatePagination(total, shown) {
+
+    const totalPages =
+        Math.max(
+            1,
+            Math.ceil(total / PAGE_SIZE)
+        );
+
+    const first =
+        (currentPage - 1) * PAGE_SIZE + 1;
+
+    const last =
+        first + shown - 1;
+
+    resultCount.textContent =
+        `Showing ${first}\u2013${last} of ${total} equipment`;
+
+    if (!paginationBar) {
+        return;
+    }
+
+    pageInfo.textContent =
+        `Page ${currentPage} of ${totalPages}`;
+
+    prevPageButton.disabled =
+        currentPage <= 1;
+
+    nextPageButton.disabled =
+        currentPage >= totalPages;
+
+    paginationBar.style.display =
+        totalPages > 1 ? "flex" : "none";
+
+    try {
+        sessionStorage.setItem(
+            STATE_KEY,
+            JSON.stringify({
+                page: currentPage,
+                q: activeQuery
+            })
+        );
+    } catch {
+        // storage not available, ignore
+    }
+}
+
+
+// Used only when the API does not support paging yet:
+// all matches arrive together and are paged here.
+function showFallbackPage(page) {
+
+    const total =
+        fallbackResults.length;
+
+    const maxPage =
+        Math.max(
+            1,
+            Math.ceil(total / PAGE_SIZE)
+        );
+
+    currentPage =
+        Math.min(
+            Math.max(1, page),
+            maxPage
+        );
+
+    const start =
+        (currentPage - 1) * PAGE_SIZE;
+
+    renderEquipment(
+        fallbackResults.slice(
+            start,
+            start + PAGE_SIZE
+        ),
+        total
+    );
+}
+
+
+function goToPage(page) {
+
+    if (
+        !serverPaged &&
+        fallbackResults
+    ) {
+        showFallbackPage(page);
+    } else {
+        loadEquipment(page, true);
+    }
+
+    const toolbar =
+        document.querySelector(".toolbar");
+
+    if (toolbar) {
+        toolbar.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+}
+
+
+async function loadEquipment(
+    page = 1,
+    keepQuery = false
+) {
 
     const token = getToken();
 
@@ -183,19 +323,25 @@ async function loadEquipment() {
         return;
     }
 
+    if (!keepQuery) {
+        activeQuery =
+            searchInput.value.trim();
+    }
+
+    currentPage = page;
+
     showLoading();
     hideError();
+    hidePagination();
 
     equipmentTableBody.innerHTML = "";
 
-    const query =
-        searchInput.value.trim();
-
     let url =
-        `${API_BASE}/api/admin/equipment`;
+        `${API_BASE}/api/admin/equipment` +
+        `?page=${page}&page_size=${PAGE_SIZE}`;
 
-    if (query) {
-        url += `?q=${encodeURIComponent(query)}`;
+    if (activeQuery) {
+        url += `&q=${encodeURIComponent(activeQuery)}`;
     }
 
     try {
@@ -233,11 +379,31 @@ async function loadEquipment() {
             return;
         }
 
-        renderEquipment(
+        const results =
             Array.isArray(data.results)
                 ? data.results
-                : []
-        );
+                : [];
+
+        if (typeof data.total === "number") {
+
+            serverPaged = true;
+            fallbackResults = null;
+
+            currentPage =
+                data.page || page;
+
+            renderEquipment(
+                results,
+                data.total
+            );
+
+        } else {
+
+            serverPaged = false;
+            fallbackResults = results;
+
+            showFallbackPage(page);
+        }
 
     } catch (error) {
 
@@ -253,7 +419,10 @@ async function loadEquipment() {
 }
 
 
-function renderEquipment(equipment) {
+function renderEquipment(
+    equipment,
+    total = equipment.length
+) {
 
     hideLoading();
     hideError();
@@ -267,10 +436,7 @@ function renderEquipment(equipment) {
 
     tableWrapper.style.display = "block";
     emptyState.style.display = "none";
-    // Sirf pehle 10 items display karne ke liye limit
-equipment = equipment.slice(0, 10);
-    // ... baki aapka purana pura code waise ka waisa rahega
-    
+
     equipment.forEach(item => {
 
         const row =
@@ -415,8 +581,10 @@ equipment = equipment.slice(0, 10);
     });
 
 
-    resultCount.textContent =
-        `${equipment.length} equipment found`;
+    updatePagination(
+        total,
+        equipment.length
+    );
 }
 
 
@@ -463,12 +631,10 @@ addButton.addEventListener(
 retryButton.addEventListener(
     "click",
     function() {
-        loadEquipment();
+        loadEquipment(currentPage, true);
     }
 );
 
-
-loadEquipment();
 
 /* ========================================
    EXPORT / IMPORT
@@ -1132,3 +1298,51 @@ templateLink.addEventListener(
         downloadTemplate();
     }
 );
+
+
+/* ========================================
+   PAGINATION BUTTONS + FIRST LOAD
+======================================== */
+
+prevPageButton.addEventListener(
+    "click",
+    function() {
+        goToPage(currentPage - 1);
+    }
+);
+
+nextPageButton.addEventListener(
+    "click",
+    function() {
+        goToPage(currentPage + 1);
+    }
+);
+
+
+// Coming back from edit/delete/add: return to the same page and search
+let initialPage = 1;
+
+try {
+
+    if (
+        /admin-(edit|delete|add)-equipment/.test(
+            document.referrer
+        )
+    ) {
+
+        const saved =
+            JSON.parse(
+                sessionStorage.getItem(STATE_KEY) || "null"
+            );
+
+        if (saved) {
+            searchInput.value = saved.q || "";
+            initialPage = saved.page || 1;
+        }
+    }
+
+} catch {
+    // ignore
+}
+
+loadEquipment(initialPage);
