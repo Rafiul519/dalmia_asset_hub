@@ -60,6 +60,22 @@
                 + Add Equipment
             </button>
 
+            <button
+                type="button"
+                class="btn btn-secondary"
+                id="exportButton"
+            >
+                Export
+            </button>
+
+            <button
+                type="button"
+                class="btn btn-secondary"
+                id="importButton"
+            >
+                Import
+            </button>
+
         </div>
 
 
@@ -156,6 +172,85 @@
         
 
     </main>
+
+
+    <!-- IMPORT MODAL -->
+    <div
+        id="importModal"
+        class="modal-overlay"
+        style="display: none;"
+    >
+        <div class="modal-box">
+
+            <h2 class="modal-title">Import Equipment</h2>
+
+            <p class="modal-text">
+                Upload a CSV file. Tag Number and Equipment Name are
+                required. Use the Export button to get a file in the
+                correct format, or
+                <a href="#" id="templateLink">download a blank template</a>.
+            </p>
+
+            <input
+                type="file"
+                id="importFile"
+                accept=".csv,text/csv"
+            >
+
+            <div
+                id="importPreview"
+                class="import-preview"
+                style="display: none;"
+            ></div>
+
+            <div class="import-mode">
+                <label>
+                    <input
+                        type="radio"
+                        name="importMode"
+                        value="skip"
+                        checked
+                    >
+                    Skip equipment whose tag number already exists
+                </label>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="importMode"
+                        value="update"
+                    >
+                    Update existing equipment (blank cells keep current values)
+                </label>
+            </div>
+
+            <div
+                id="importResult"
+                class="import-result"
+                style="display: none;"
+            ></div>
+
+            <div class="modal-actions">
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    id="importCloseButton"
+                >
+                    Close
+                </button>
+
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    id="importStartButton"
+                    disabled
+                >
+                    Start Import
+                </button>
+            </div>
+
+        </div>
+    </div>
 
 
     <!-- TOAST -->
