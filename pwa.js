@@ -38,7 +38,7 @@
 
     var css = document.createElement("style");
     css.textContent =
-      ".pwa-install{position:fixed;right:14px;bottom:18px;z-index:110;display:flex;" +
+      ".pwa-install{position:fixed;left:14px;bottom:18px;z-index:110;display:flex;" +
       "align-items:center;gap:4px;padding:4px;border-radius:999px;background:#0b1724;" +
       "box-shadow:0 8px 24px rgba(11,23,36,.28);font-family:inherit}" +
       ".pwa-install button{font:inherit;border:0;cursor:pointer;color:#fff}" +
