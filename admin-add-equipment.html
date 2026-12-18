@@ -988,8 +988,7 @@ backBtn.addEventListener(
     "click",
     () => {
 
-        window.location.href =
-            "admin.html";
+        window.location.href = backTarget();
 
     }
 );
@@ -999,9 +998,54 @@ cancelBtn.addEventListener(
     "click",
     () => {
 
-        window.location.href =
-            "admin.html";
+        window.location.href = backTarget();
 
+    }
+);
+
+
+function backTarget() {
+
+    if (
+        /admin-equipment\.html/.test(
+            document.referrer
+        )
+    ) {
+        return "admin-equipment.html";
+    }
+
+    return "admin.html";
+}
+
+
+// Connect every label to its input so clicking a label focuses the
+// field and screen readers read it properly.
+document.querySelectorAll(".field").forEach(
+    (field, index) => {
+
+        const label =
+            field.querySelector("label");
+
+        const control =
+            field.querySelector(
+                "input, select, textarea"
+            );
+
+        if (
+            !label ||
+            !control ||
+            label.htmlFor
+        ) {
+            return;
+        }
+
+        if (!control.id) {
+            control.id =
+                "field_" +
+                (control.name || index);
+        }
+
+        label.htmlFor = control.id;
     }
 );
 
