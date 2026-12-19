@@ -236,12 +236,6 @@ async function checkAdminSession() {
             );
         } catch (e) { /* ignore */ }
 
-        if (data.admin.role !== "super_admin") {
-            document
-                .querySelectorAll("[data-super-only]")
-                .forEach((el) => { el.hidden = true; });
-        }
-
 
         if (adminUsername) {
 
@@ -290,6 +284,23 @@ async function checkAdminSession() {
 ======================================== */
 
 function handleAction(action) {
+
+    // Create Admin is visible to everyone, but a normal admin
+    // only gets a message (the API blocks it as well).
+    if (action === "new-admin") {
+
+        let role = null;
+
+        try {
+            role = localStorage.getItem("plant_asset_role");
+        } catch (e) { /* ignore */ }
+
+        if (role === "admin") {
+            showToast("Only Rafiul can change or edit this.");
+            return;
+        }
+
+    }
 
 
     switch (action) {

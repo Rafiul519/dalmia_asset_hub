@@ -27,6 +27,7 @@ const toastMessage = $("toastMessage");
 
 let currentPage = 1;
 let isSuperAdmin = false;
+let isNormalAdmin = false;
 const pageCache = new Map();
 
 
@@ -101,6 +102,7 @@ async function loadRole() {
     }
 
     isSuperAdmin = role === "super_admin";
+    isNormalAdmin = role === "admin";
 
 }
 
@@ -153,7 +155,7 @@ function render(data) {
         main.append(top, summary, meta);
         li.append(main);
 
-        if (isSuperAdmin && item.reversible) {
+        if (item.reversible) {
             const side = document.createElement("div");
             side.className = "history-side";
 
@@ -260,6 +262,11 @@ historyList.addEventListener("click", async (event) => {
     const button = event.target.closest(".reverse-button");
 
     if (!button) { return; }
+
+    if (isNormalAdmin) {
+        showToast("Only Rafiul can change or edit this.");
+        return;
+    }
 
     if (!window.confirm(
         `Reverse this action?\n\n${button.dataset.summary}`

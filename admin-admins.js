@@ -377,6 +377,11 @@ Possible causes:
        STEP 6 - STATUS CHECK
        ------------------------------------- */
 
+    if (response.status === 403) {
+        showError("Only Rafiul can change or edit this.");
+        return;
+    }
+
     if (
         response.status === 401 ||
         response.status === 403
@@ -762,6 +767,11 @@ if (adminTableBody) {
                 );
 
             if (!button) {
+                return;
+            }
+
+            if (localStorage.getItem("plant_asset_role") === "admin") {
+                window.alert("Only Rafiul can change or edit this.");
                 return;
             }
 
