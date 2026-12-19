@@ -23,7 +23,7 @@
  *   AppSplash.onHidden(function () { ... });   // runs after it is removed
  *
  * OTHER SETTINGS (all optional, via window.APP_SPLASH_CONFIG before this file)
- *   minDuration  2000   minimum time on screen in ms
+ *   minDuration  800    minimum time on screen in ms
  *   maxWait      15000  safety net: hide anyway after this long (0 = never)
  *   logoScale    0.8
  *   oncePerSession true  show once per app launch / tab session (not on every
@@ -35,7 +35,7 @@
 
   var USER = window.APP_SPLASH_CONFIG || {};
   var CFG = {
-    minDuration: 2000,      // ms the splash is always shown
+    minDuration: 800,       // ms the splash is always shown
     maxWait: 15000,         // ms, safety net so a failed load can never trap the user
     logoScale: 0.8,
     speed: 1,               // 1 = normal speed

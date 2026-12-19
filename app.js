@@ -34,7 +34,10 @@ let toastTimer = null;
    INITIAL STATE
 ========================================= */
 
-searchInput?.focus();
+// Auto-focus only on desktop; on phones it pops the keyboard open during startup and makes it stutter
+if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    searchInput?.focus();
+}
 
 
 /* =========================================
@@ -573,3 +576,21 @@ function escapeHtml(value) {
         .replaceAll('"', "&quot;")
         .replaceAll("'", "&#039;");
 }
+
+
+/* =========================================
+   WARM-UP (tiny background ping)
+   Wakes up the server/database while the app is idle so the first search is
+   not slow. Runs after the page has loaded, never blocks anything.
+========================================= */
+
+window.addEventListener("load", () => {
+    const warmUp = () => {
+        fetch(`${API_BASE_URL}/api/health`, { cache: "no-store" }).catch(() => {});
+    };
+    if ("requestIdleCallback" in window) {
+        requestIdleCallback(warmUp, { timeout: 3000 });
+    } else {
+        setTimeout(warmUp, 1500);
+    }
+});

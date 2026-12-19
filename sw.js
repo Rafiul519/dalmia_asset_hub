@@ -1,13 +1,13 @@
 /* Plant Asset Hub - service worker
  *
  * Makes the app installable and lets it open without a network.
- * Strategy: NETWORK FIRST for this site's own files, so after you deploy a
- * change you always get the new version when online; the saved copy is only
- * used when the network fails or is very slow.
+ * Strategy: STALE-WHILE-REVALIDATE for this site's own files. The app opens
+ * instantly from the saved copy, and a fresh copy is downloaded in the
+ * background. After you deploy a change, the new version shows up the NEXT
+ * time you open the app (open twice, or close and reopen once).
  * The API (another domain) is never touched or cached here.
  */
-const CACHE = "plant-asset-hub-v1";
-const NETWORK_TIMEOUT_MS = 6000;
+const CACHE = "plant-asset-hub-v2";
 
 const PRECACHE = [
   "./",
@@ -48,27 +48,27 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-function withTimeout(promise, ms) {
-  return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error("timeout")), ms);
-    promise.then(
-      (value) => { clearTimeout(timer); resolve(value); },
-      (error) => { clearTimeout(timer); reject(error); }
-    );
-  });
-}
-
-async function networkFirst(request) {
+async function staleWhileRevalidate(event) {
+  const request = event.request;
   const cache = await caches.open(CACHE);
-  try {
-    const response = await withTimeout(fetch(request), NETWORK_TIMEOUT_MS);
+  const saved = await cache.match(request, { ignoreSearch: true });
+
+  const refresh = fetch(request).then((response) => {
     if (response && response.ok && response.type === "basic") {
       cache.put(request, response.clone());
     }
     return response;
+  });
+
+  if (saved) {
+    event.waitUntil(refresh.catch(() => {}));   // update quietly in background
+    return saved;
+  }
+
+  // nothing saved yet (first visit): go to the network
+  try {
+    return await refresh;
   } catch (error) {
-    const saved = await cache.match(request, { ignoreSearch: true });
-    if (saved) { return saved; }
     if (request.mode === "navigate") {
       const home = await cache.match("./index.html");
       if (home) { return home; }
@@ -84,5 +84,5 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) { return; }   // API etc: leave to the browser
 
-  event.respondWith(networkFirst(request));
+  event.respondWith(staleWhileRevalidate(event));
 });
