@@ -1752,3 +1752,23 @@ border: 1px solid var(--border);
         transition-duration: 0.01ms !important;
     }
 }
+
+
+/* =========================================
+   SOFT ENTRY (app open): parts fade in one after another.
+   Pure CSS, ~0.4s, no waiting. Nothing is hidden before/after it plays.
+========================================= */
+@keyframes appEnter {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.topbar          { animation: appEnter .4s ease-out backwards; }
+.search-section  { animation: appEnter .45s ease-out .08s backwards; }
+.request-section { animation: appEnter .45s ease-out .16s backwards; }
+.info-section    { animation: appEnter .45s ease-out .24s backwards; }
+.footer          { animation: appEnter .45s ease-out .32s backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+    .topbar, .search-section, .request-section, .info-section, .footer { animation: none; }
+}

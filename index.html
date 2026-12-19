@@ -36,38 +36,6 @@
 <body>
 
     <!-- =========================
-         SPLASH SCREEN
-         Black cover appears instantly (no flash), splash.js takes over.
-         Shown once per app launch; add ?splash to the URL to preview (?splash=0 turns it off).
-    ========================== -->
-
-    <script>
-    (function () {
-        try {
-            var n = performance.getEntriesByType("navigation")[0];
-            var q = location.search;
-            var show = !/[?&]splash=(0|false|off)(&|$)/.test(q) &&
-                       (/[?&]splash(=|&|$)/.test(q) ||
-                        (n && n.type === "reload") ||
-                        !sessionStorage.getItem("plantAssetSplashShown"));
-            if (show) {
-                var d = document.createElement("div");
-                d.id = "app-splash-boot";
-                d.style.cssText = "position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999;background:#000";
-                document.body.appendChild(d);
-                // safety: if splash.js never runs, never leave the app covered
-                setTimeout(function () {
-                    var x = document.getElementById("app-splash-boot");
-                    if (x && !window.AppSplash) { x.parentNode.removeChild(x); }
-                }, 3000);
-            }
-        } catch (e) { /* ignore */ }
-    })();
-    </script>
-    <script src="./splash.js"
-            onerror="var b=document.getElementById('app-splash-boot');if(b){b.parentNode.removeChild(b);}"></script>
-
-    <!-- =========================
          APP
     ========================== -->
 
