@@ -323,7 +323,7 @@ function renderResults(results, query) {
 
     resultsSection.scrollIntoView({
         behavior: "smooth",
-        block: "center"
+        block: "nearest"
     });
 }
 
