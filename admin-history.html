@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>History - Plant Asset Hub</title>
+
+    <link
+        rel="stylesheet"
+        href="./admin-admins.css"
+    >
+    <link
+        rel="stylesheet"
+        href="./admin-history.css"
+    >
+</head>
+
+<body>
+
+    <!-- =========================================
+         TOP BAR
+    ========================================== -->
+    <header class="admin-topbar">
+
+        <div class="topbar-left">
+
+            <button
+                type="button"
+                id="backButton"
+                class="back-button"
+            >
+                ← Back
+            </button>
+
+            <div class="brand">
+                <span class="brand-title">
+                    PLANT ASSET HUB
+                </span>
+
+                <span class="brand-subtitle">
+                    Admin Panel
+                </span>
+            </div>
+
+        </div>
+
+        <button
+            type="button"
+            id="logoutButton"
+            class="logout-button"
+        >
+            Logout
+        </button>
+
+    </header>
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+    <main class="admin-page">
+
+        <section class="page-header">
+
+            <div>
+                <h1>Activity History</h1>
+
+                <p>
+                    Latest 50 actions by admins. Super Admin can reverse an action.
+                </p>
+            </div>
+
+        </section>
+
+
+        <section class="admin-list-card">
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Recent Activity</h2>
+
+                    <p id="pageInfo">
+                        Page 1
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="refreshButton"
+                    class="refresh-button"
+                >
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+
+            <div
+                id="loadingState"
+                class="state-box"
+            >
+                <div class="loading-spinner"></div>
+
+                <p>
+                    Loading history...
+                </p>
+            </div>
+
+
+            <div
+                id="errorState"
+                class="state-box error-state"
+                hidden
+            >
+                <h3>
+                    Unable to load history
+                </h3>
+
+                <p id="errorMessage">
+                    Something went wrong.
+                </p>
+
+                <button
+                    type="button"
+                    id="retryButton"
+                >
+                    Try Again
+                </button>
+            </div>
+
+
+            <div
+                id="emptyState"
+                class="state-box"
+                hidden
+            >
+                <h3>
+                    No activity yet
+                </h3>
+
+                <p>
+                    Edits, deletes, approvals and rejections will appear here.
+                </p>
+            </div>
+
+
+            <ul
+                id="historyList"
+                class="history-list"
+                hidden
+            ></ul>
+
+
+            <div
+                id="pager"
+                class="history-pager"
+                hidden
+            >
+                <button
+                    type="button"
+                    id="prevButton"
+                >
+                    ← Previous 10
+                </button>
+
+                <button
+                    type="button"
+                    id="nextButton"
+                >
+                    Next 10 →
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         TOAST
+    ========================================== -->
+    <div
+        id="toast"
+        class="toast"
+        hidden
+    >
+        <span id="toastMessage"></span>
+    </div>
+
+
+    <!-- =========================================
+         SCRIPTS
+    ========================================== -->
+
+    <script
+        src="./admin-history.js"
+    ></script>
+
+</body>
+</html>

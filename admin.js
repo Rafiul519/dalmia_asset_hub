@@ -228,6 +228,21 @@ async function checkAdminSession() {
         }
 
 
+        // Role: normal admins do not see Super-Admin-only cards (the API checks too)
+        try {
+            localStorage.setItem(
+                "plant_asset_role",
+                data.admin.role || "admin"
+            );
+        } catch (e) { /* ignore */ }
+
+        if (data.admin.role !== "super_admin") {
+            document
+                .querySelectorAll("[data-super-only]")
+                .forEach((el) => { el.hidden = true; });
+        }
+
+
         if (adminUsername) {
 
             adminUsername.textContent =
@@ -327,6 +342,14 @@ function handleAction(action) {
 
             break;
         
+        case "history":
+
+            window.location.href =
+                "./admin-history.html";
+
+            break;
+
+
         case "admin-list":
 
     window.location.href =

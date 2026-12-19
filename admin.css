@@ -884,3 +884,9 @@ select:focus-visible {
     color: #047857;
     font-size: 12px;
 }
+
+
+/* Cards only a Super Admin should see */
+[data-super-only][hidden] {
+    display: none !important;
+}

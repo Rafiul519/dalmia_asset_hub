@@ -543,3 +543,29 @@ body {
         max-width: none;
     }
 }
+
+/* Delete button in admin list */
+.delete-admin-button {
+    padding: 6px 12px;
+
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+
+    background: var(--danger-bg);
+    color: var(--danger);
+
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.delete-admin-button:hover:not(:disabled) {
+    background: #fecaca;
+}
+
+.delete-admin-button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}

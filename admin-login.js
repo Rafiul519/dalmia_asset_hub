@@ -188,6 +188,12 @@ if (response.ok && data.success && data.token) {
         "plant_asset_token",
         data.token
     );
+    try {
+        localStorage.setItem(
+            "plant_asset_role",
+            (data.admin && data.admin.role) || "admin"
+        );
+    } catch (e) { /* ignore */ }
 }
 
         if (

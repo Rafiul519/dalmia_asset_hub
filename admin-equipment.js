@@ -686,6 +686,61 @@ const exportButton =
 const importButton =
     document.getElementById("importButton");
 
+/* Export / Import are for the Super Admin only (the API checks this too).
+   Hidden first, shown again once we know the role. */
+(function setupSuperAdminButtons() {
+
+    const buttons = [exportButton, importButton];
+
+    const apply = (role) => {
+        buttons.forEach((button) => {
+            if (button) {
+                button.style.display =
+                    role === "super_admin" ? "" : "none";
+            }
+        });
+    };
+
+    let role = null;
+
+    try {
+        role = localStorage.getItem("plant_asset_role");
+    } catch (e) { /* ignore */ }
+
+    apply(role);
+
+    if (role) {
+        return;
+    }
+
+    // role not saved yet (logged in before this update): ask once
+    const token = localStorage.getItem(TOKEN_KEY);
+
+    if (!token) {
+        return;
+    }
+
+    fetch(`${API_BASE}/api/auth/me`, {
+        headers: { Authorization: `Bearer ${token}` },
+        credentials: "include"
+    })
+        .then((response) => response.json())
+        .then((data) => {
+            if (data && data.admin) {
+                try {
+                    localStorage.setItem(
+                        "plant_asset_role",
+                        data.admin.role || "admin"
+                    );
+                } catch (e) { /* ignore */ }
+
+                apply(data.admin.role);
+            }
+        })
+        .catch(() => {});
+
+})();
+
 const importModal =
     document.getElementById("importModal");
 

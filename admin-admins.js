@@ -603,9 +603,24 @@ ${JSON.stringify(
                 </td>
 
                 <td>
+                    ${admin.role === "super_admin" ? "Super Admin" : "Admin"}
+                </td>
+
+                <td>
                     <span class="admin-status">
                         Active
                     </span>
+                </td>
+
+                <td>
+                    <button
+                        type="button"
+                        class="delete-admin-button"
+                        data-id="${admin.id}"
+                        data-name="${String(admin.username || "").replace(/"/g, "&quot;")}"
+                    >
+                        Delete
+                    </button>
                 </td>
             `;
 
@@ -730,3 +745,75 @@ document.addEventListener(
 
     }
 );
+
+/* =========================================
+   DELETE ADMIN (Super Admin only - API checks too)
+   ========================================= */
+
+if (adminTableBody) {
+
+    adminTableBody.addEventListener(
+        "click",
+        async (event) => {
+
+            const button =
+                event.target.closest(
+                    ".delete-admin-button"
+                );
+
+            if (!button) {
+                return;
+            }
+
+            const name = button.dataset.name;
+
+            if (
+                !window.confirm(
+                    `Delete admin "${name}"? This cannot be undone.`
+                )
+            ) {
+                return;
+            }
+
+            button.disabled = true;
+
+            try {
+
+                const response =
+                    await fetch(
+                        `${API_URL}/${button.dataset.id}`,
+                        {
+                            method: "DELETE",
+                            headers: {
+                                Authorization:
+                                    `Bearer ${localStorage.getItem("plant_asset_token")}`
+                            },
+                            credentials: "include"
+                        }
+                    );
+
+                const data =
+                    await response.json().catch(() => ({}));
+
+                if (!response.ok || !data.success) {
+                    throw new Error(
+                        data.error || "Could not delete admin."
+                    );
+                }
+
+                window.alert("Admin deleted.");
+
+                loadAdminList();
+
+            } catch (error) {
+
+                window.alert(error.message);
+
+                button.disabled = false;
+
+            }
+
+        }
+    );
+
+}
