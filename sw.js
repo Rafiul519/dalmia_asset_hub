@@ -7,7 +7,7 @@
  * time you open the app (open twice, or close and reopen once).
  * The API (another domain) is never touched or cached here.
  */
-const CACHE = "plant-asset-hub-v3";
+const CACHE = "plant-asset-hub-v4";
 
 const PRECACHE = [
   "./",
@@ -25,6 +25,7 @@ const PRECACHE = [
   "./asset-details.html",
   "./asset-details.css",
   "./asset-details_1.js",
+  "./share-image.js",
   "./edit-request.html",
   "./edit-request.css",
   "./edit-request.js"

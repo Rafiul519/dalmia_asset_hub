@@ -77,6 +77,8 @@ const ACTION_LABELS = {
     IMPORT_EQUIPMENT: ["Import", ""],
     CREATE_ADMIN: ["New admin", "act-add"],
     DELETE_ADMIN: ["Admin deleted", "act-delete"],
+    ADD_TIP: ["Safety tip", "act-add"],
+    DELETE_TIP: ["Tip deleted", "act-delete"],
     REVERSE: ["Reversed", "act-reverse"]
 };
 

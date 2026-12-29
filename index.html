@@ -104,9 +104,11 @@
 
             <section class="search-section">
 
-                <div class="section-label">
-                    <span class="status-dot"></span>
-                    PLANT EQUIPMENT SEARCH
+                <div class="search-count-wrap">
+                    <span class="search-count-pill" id="searchCountPill" hidden>
+                        <i aria-hidden="true"></i>
+                        <span id="searchCountText"></span>
+                    </span>
                 </div>
 
                 <h2>
@@ -343,6 +345,20 @@
                 </div>
 
             </section>
+
+
+            <!-- =========================
+                 SAFETY TIP OF THE DAY (set by admin)
+            ========================== -->
+
+            <section class="safety-section" id="safetySection" hidden>
+                <div class="safety-card">
+                    <small>SAFETY TIP OF THE DAY</small>
+                    <p id="safetyTipText"></p>
+                    <span id="safetyTipAuthor"></span>
+                </div>
+            </section>
+
                         <!-- =========================
                  My Experince
             ========================== -->

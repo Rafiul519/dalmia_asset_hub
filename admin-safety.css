@@ -1,0 +1,94 @@
+/* Safety Tips admin page (uses admin-admins.css + admin-history.css look) */
+
+.tip-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 4px 24px 24px;
+}
+
+.tip-form label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.tip-form textarea,
+.tip-form input {
+    width: 100%;
+
+    padding: 11px 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: var(--white);
+    color: var(--text);
+
+    font: inherit;
+    font-size: 15px;
+
+    box-sizing: border-box;
+}
+
+.tip-form textarea {
+    resize: vertical;
+    min-height: 84px;
+}
+
+.tip-form small {
+    align-self: flex-end;
+
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.tip-submit {
+    margin-top: 6px;
+    padding: 12px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #16745a;
+    color: #fff;
+
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.tip-submit:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.delete-tip-button {
+    padding: 7px 14px;
+
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+
+    background: var(--danger-bg);
+    color: var(--danger);
+
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.delete-tip-button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+@media (max-width: 600px) {
+    .tip-form {
+        padding: 4px 16px 20px;
+    }
+}

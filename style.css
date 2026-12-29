@@ -1772,3 +1772,131 @@ border: 1px solid var(--border);
 @media (prefers-reduced-motion: reduce) {
     .topbar, .search-section, .request-section, .info-section, .footer { animation: none; }
 }
+
+
+/* =========================================
+   SEARCH COUNTER PILL + SAFETY TIP (home)
+========================================= */
+
+.search-count-wrap {
+    display: flex;
+    justify-content: center;
+    min-height: 28px;
+}
+
+.search-count-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 6px 14px;
+
+    border-radius: 999px;
+
+    background: rgba(11, 110, 79, 0.07);
+    border: 1px solid rgba(11, 110, 79, 0.18);
+
+    color: #0b6e4f;
+
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.search-count-pill[hidden] {
+    display: none;
+}
+
+.search-count-pill i {
+    flex: none;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #0b6e4f;
+
+    animation: countPulse 2s ease-out infinite;
+}
+
+@keyframes countPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(11, 110, 79, 0.45); }
+    70%  { box-shadow: 0 0 0 7px rgba(11, 110, 79, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(11, 110, 79, 0); }
+}
+
+.search-count-pill.tick {
+    animation: countTick 0.45s ease-out;
+}
+
+@keyframes countTick {
+    0%   { transform: scale(1);    opacity: 1; }
+    35%  { transform: scale(1.07); opacity: 0.75; }
+    100% { transform: scale(1);    opacity: 1; }
+}
+
+.safety-section {
+    margin: 26px 0;
+}
+
+.safety-section[hidden] {
+    display: none;
+}
+
+.safety-card {
+    padding: 16px 18px;
+
+    border-radius: 14px;
+
+    background: #fffdf8;
+    border: 1px solid #eee5cf;
+
+    text-align: center;
+}
+
+.safety-card small {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #a8731a;
+
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+}
+
+.safety-card p {
+    margin: 0;
+
+    color: #2b2f2d;
+
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.safety-card span {
+    display: block;
+
+    margin-top: 8px;
+
+    color: #7a7f7c;
+
+    font-size: 13px;
+    font-style: italic;
+    text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .search-count-pill i,
+    .search-count-pill.tick {
+        animation: none;
+    }
+}

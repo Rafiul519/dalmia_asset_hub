@@ -353,6 +353,14 @@ function handleAction(action) {
 
             break;
         
+        case "safety":
+
+            window.location.href =
+                "./admin-safety.html";
+
+            break;
+
+
         case "history":
 
             window.location.href =

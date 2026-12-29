@@ -237,6 +237,20 @@ async function loadEquipment() {
 
 function renderEquipment(equipment) {
 
+    // kept for the "Share as image" button
+    window.currentEquipment = equipment;
+
+    // load the image maker quietly in idle time, so the first tap is quick
+    if (!window.shareAssetImage) {
+        const preload = () => loadShareScript().catch(() => {});
+
+        if ("requestIdleCallback" in window) {
+            requestIdleCallback(preload, { timeout: 4000 });
+        } else {
+            setTimeout(preload, 1500);
+        }
+    }
+
     setText(
         "tagNumber",
         equipment.tag_number
@@ -746,3 +760,76 @@ function showToast(message) {
     toast.hidden = false;
 
 }
+
+/* =========================================
+   SHARE AS IMAGE
+   ========================================= */
+
+let shareScriptPromise = null;
+
+function loadShareScript() {
+
+    if (window.shareAssetImage) {
+        return Promise.resolve();
+    }
+
+    if (!shareScriptPromise) {
+
+        shareScriptPromise = new Promise(function (resolve, reject) {
+
+            const script = document.createElement("script");
+
+            script.src = "./share-image.js";
+            script.onload = resolve;
+            script.onerror = function () {
+                shareScriptPromise = null;
+                reject(new Error("Could not load the share tool."));
+            };
+
+            document.head.appendChild(script);
+
+        });
+
+    }
+
+    return shareScriptPromise;
+
+}
+
+
+document
+    .getElementById("shareImageButton")
+    ?.addEventListener("click", async function () {
+
+        const button = this;
+
+        if (!window.currentEquipment) {
+            return;
+        }
+
+        button.disabled = true;
+
+        try {
+
+            await loadShareScript();
+
+            const result =
+                await window.shareAssetImage(window.currentEquipment);
+
+            if (result === "downloaded") {
+                showToast("Image saved. You can share it from your gallery.");
+            }
+
+        } catch (error) {
+
+            console.error("Share image error:", error);
+
+            showToast("Unable to create the image. Please try again.");
+
+        } finally {
+
+            button.disabled = false;
+
+        }
+
+    });

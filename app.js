@@ -132,6 +132,9 @@ async function performSearch() {
 
     lastSearchQuery = normalizedQuery;
 
+    // a real search is going out: show +1 right away
+    bumpSearchCount(1);
+
 
     if (currentRequestController) {
         currentRequestController.abort();
@@ -170,6 +173,9 @@ async function performSearch() {
         }
 
 
+        // the server sends the real total (includes other people's searches)
+        syncSearchCount(data.total_searches);
+
         const results = Array.isArray(data.results)
             ? data.results.slice(0, 20)
             : [];
@@ -193,6 +199,9 @@ async function performSearch() {
 
 
         lastSearchQuery = "";
+
+        // the search did not go through: take the optimistic +1 back
+        bumpSearchCount(-1);
 
 
     } finally {
@@ -323,7 +332,7 @@ function renderResults(results, query) {
 
     resultsSection.scrollIntoView({
         behavior: "smooth",
-        block: "nearest"
+        block: "start"
     });
 }
 
@@ -579,18 +588,162 @@ function escapeHtml(value) {
 
 
 /* =========================================
-   WARM-UP (tiny background ping)
-   Wakes up the server/database while the app is idle so the first search is
-   not slow. Runs after the page has loaded, never blocks anything.
+   HOME INFO: search counter + safety tip
+   One small call after the page has loaded (idle time). It also wakes up
+   the server/database, so the first search is faster. Last values are kept
+   in localStorage (a few bytes) so the page shows them instantly next time.
 ========================================= */
 
-window.addEventListener("load", () => {
-    const warmUp = () => {
-        fetch(`${API_BASE_URL}/api/health`, { cache: "no-store" }).catch(() => {});
-    };
-    if ("requestIdleCallback" in window) {
-        requestIdleCallback(warmUp, { timeout: 3000 });
-    } else {
-        setTimeout(warmUp, 1500);
+const searchCountPill = document.getElementById("searchCountPill");
+const searchCountText = document.getElementById("searchCountText");
+const safetySection = document.getElementById("safetySection");
+const safetyTipText = document.getElementById("safetyTipText");
+const safetyTipAuthor = document.getElementById("safetyTipAuthor");
+
+const HOME_INFO_KEY = "plantAssetHomeInfo";
+
+let searchCountValue = null;
+
+
+function renderSearchCount(animate) {
+
+    if (!searchCountPill || searchCountValue === null) {
+        return;
     }
+
+    searchCountText.textContent =
+        `${searchCountValue.toLocaleString("en-IN")} Searches`;
+
+    searchCountPill.hidden = false;
+
+    if (animate) {
+        searchCountPill.classList.remove("tick");
+        void searchCountPill.offsetWidth;   // restart the animation
+        searchCountPill.classList.add("tick");
+    }
+
+}
+
+
+function bumpSearchCount(step) {
+
+    if (searchCountValue === null) {
+        return;
+    }
+
+    searchCountValue = Math.max(0, searchCountValue + step);
+
+    renderSearchCount(step > 0);
+
+}
+
+
+function syncSearchCount(total) {
+
+    const value = Number(total);
+
+    if (!Number.isFinite(value) || value < 0) {
+        return;
+    }
+
+    const changed = value !== searchCountValue;
+
+    searchCountValue = value;
+
+    renderSearchCount(false);
+
+    if (changed) {
+        saveHomeInfo();
+    }
+
+}
+
+
+function renderSafetyTip(tip) {
+
+    if (!safetySection || !tip || !tip.text) {
+        return;
+    }
+
+    safetyTipText.textContent = tip.text;
+    safetyTipAuthor.textContent = tip.author ? `~ ${tip.author}` : "";
+    safetySection.hidden = false;
+
+}
+
+
+function saveHomeInfo(tip) {
+
+    try {
+        const old = JSON.parse(localStorage.getItem(HOME_INFO_KEY) || "{}");
+
+        localStorage.setItem(
+            HOME_INFO_KEY,
+            JSON.stringify({
+                total: searchCountValue,
+                tip: tip === undefined ? old.tip : tip
+            })
+        );
+    } catch (e) { /* storage not available: ignore */ }
+
+}
+
+
+// show the last known values immediately
+try {
+    const saved = JSON.parse(localStorage.getItem(HOME_INFO_KEY) || "null");
+
+    if (saved) {
+        if (Number.isFinite(saved.total)) {
+            searchCountValue = saved.total;
+            renderSearchCount(false);
+        }
+
+        renderSafetyTip(saved.tip);
+    }
+} catch (e) { /* ignore */ }
+
+
+window.addEventListener("load", () => {
+
+    const loadHomeInfo = async () => {
+
+        try {
+
+            const response = await fetch(
+                `${API_BASE_URL}/api/home-info`,
+                { cache: "no-store" }
+            );
+
+            const data = await response.json();
+
+            if (!data || !data.success) {
+                return;
+            }
+
+            if (data.total_searches !== null && data.total_searches !== undefined) {
+                // never move the number backwards while a search is in progress
+                if (!currentRequestController) {
+                    syncSearchCount(data.total_searches);
+                }
+            }
+
+            if (data.tip && data.tip.text) {
+                renderSafetyTip(data.tip);
+            } else if (safetySection) {
+                safetySection.hidden = true;
+            }
+
+            saveHomeInfo(data.tip || null);
+
+        } catch (e) { /* offline or server busy: keep what is shown */ }
+
+    };
+
+    if ("requestIdleCallback" in window) {
+        requestIdleCallback(loadHomeInfo, { timeout: 3000 });
+    } else {
+        setTimeout(loadHomeInfo, 1500);
+    }
+
 });

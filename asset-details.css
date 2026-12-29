@@ -1301,3 +1301,52 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+/* =========================================
+   SHARE AS IMAGE BUTTON
+========================================= */
+
+.share-image-button {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+
+    display: grid;
+    place-items: center;
+
+    width: 40px;
+    height: 40px;
+
+    padding: 0;
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    background: var(--surface);
+    color: var(--green);
+
+    box-shadow: var(--shadow-sm);
+
+    cursor: pointer;
+}
+
+.share-image-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+.share-image-button:hover {
+    background: var(--green-soft);
+}
+
+.share-image-button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+@media (min-width: 700px) {
+    .asset-header-meta {
+        margin-right: 52px;
+    }
+}
