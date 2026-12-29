@@ -132,9 +132,6 @@ async function performSearch() {
 
     lastSearchQuery = normalizedQuery;
 
-    // a real search is going out: show +1 right away
-    bumpSearchCount(1);
-
 
     if (currentRequestController) {
         currentRequestController.abort();
@@ -173,7 +170,8 @@ async function performSearch() {
         }
 
 
-        // the server sends the real total (includes other people's searches)
+        // the server sends the real total: it goes up only when this search
+        // found results (and includes other people's searches too)
         syncSearchCount(data.total_searches);
 
         const results = Array.isArray(data.results)
@@ -199,10 +197,6 @@ async function performSearch() {
 
 
         lastSearchQuery = "";
-
-        // the search did not go through: take the optimistic +1 back
-        bumpSearchCount(-1);
-
 
     } finally {
 
@@ -625,19 +619,6 @@ function renderSearchCount(animate) {
 }
 
 
-function bumpSearchCount(step) {
-
-    if (searchCountValue === null) {
-        return;
-    }
-
-    searchCountValue = Math.max(0, searchCountValue + step);
-
-    renderSearchCount(step > 0);
-
-}
-
-
 function syncSearchCount(total) {
 
     const value = Number(total);
@@ -647,10 +628,12 @@ function syncSearchCount(total) {
     }
 
     const changed = value !== searchCountValue;
+    const grew = searchCountValue !== null && value > searchCountValue;
 
     searchCountValue = value;
 
-    renderSearchCount(false);
+    // small tick only when the number really went up (a search found results)
+    renderSearchCount(grew);
 
     if (changed) {
         saveHomeInfo();
