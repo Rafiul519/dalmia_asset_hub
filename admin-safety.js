@@ -54,6 +54,23 @@ function formatTime(value) {
 }
 
 
+/* *text* -> bold, new lines kept. Built with DOM nodes (no innerHTML = safe). */
+function fillFormattedText(el, text) {
+    el.textContent = "";
+    const parts = String(text).split(/\*([^*\n]+)\*/);
+    parts.forEach((part, i) => {
+        if (!part) { return; }
+        if (i % 2 === 1) {
+            const strong = document.createElement("strong");
+            strong.textContent = part;
+            el.appendChild(strong);
+        } else {
+            el.appendChild(document.createTextNode(part));
+        }
+    });
+}
+
+
 function render(tips) {
 
     tipList.innerHTML = "";
@@ -71,7 +88,7 @@ function render(tips) {
 
         const summary = document.createElement("div");
         summary.className = "history-summary";
-        summary.textContent = tip.tip_text;
+        fillFormattedText(summary, tip.tip_text);
 
         const meta = document.createElement("div");
         meta.className = "history-meta";
@@ -144,7 +161,7 @@ async function loadTips() {
 /* ---------- events ---------- */
 
 tipText.addEventListener("input", () => {
-    tipCounter.textContent = `${tipText.value.length} / 200`;
+    tipCounter.textContent = `${tipText.value.length} / 1000`;
 });
 
 tipForm.addEventListener("submit", async (event) => {
@@ -178,7 +195,7 @@ tipForm.addEventListener("submit", async (event) => {
         }
 
         tipText.value = "";
-        tipCounter.textContent = "0 / 200";
+        tipCounter.textContent = "0 / 1000";
         showToast("Safety tip added.");
         await loadTips();
 

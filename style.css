@@ -1880,6 +1880,15 @@ border: 1px solid var(--border);
     line-height: 1.5;
 
     overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.safety-card p.multiline {
+    text-align: left;
+}
+
+.safety-card p strong {
+    font-weight: 800;
 }
 
 .safety-card span {

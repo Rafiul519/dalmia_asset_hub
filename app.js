@@ -642,13 +642,30 @@ function syncSearchCount(total) {
 }
 
 
+/* *text* -> bold, new lines kept. Built with DOM nodes (no innerHTML = safe). */
+function fillFormattedText(el, text) {
+    el.textContent = "";
+    const parts = String(text).split(/\*([^*\n]+)\*/);
+    parts.forEach((part, i) => {
+        if (!part) { return; }
+        if (i % 2 === 1) {
+            const strong = document.createElement("strong");
+            strong.textContent = part;
+            el.appendChild(strong);
+        } else {
+            el.appendChild(document.createTextNode(part));
+        }
+    });
+}
+
 function renderSafetyTip(tip) {
 
     if (!safetySection || !tip || !tip.text) {
         return;
     }
 
-    safetyTipText.textContent = tip.text;
+    fillFormattedText(safetyTipText, tip.text);
+    safetyTipText.classList.toggle("multiline", tip.text.indexOf("\n") !== -1);
     safetyTipAuthor.textContent = tip.author ? `~ ${tip.author}` : "";
     safetySection.hidden = false;
 

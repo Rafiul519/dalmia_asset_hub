@@ -92,3 +92,16 @@
         padding: 4px 16px 20px;
     }
 }
+
+/* tips keep their line breaks and *bold* parts */
+#tipList .history-summary {
+    white-space: pre-line;
+}
+
+#tipList .history-summary strong {
+    font-weight: 800;
+}
+
+.tip-form .tip-hint {
+    align-self: flex-start;
+}
