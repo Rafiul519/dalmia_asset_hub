@@ -692,6 +692,40 @@
 
 
             <!-- ========================================
+                 USAGE (admin only)
+            ======================================== -->
+
+            <section class="admin-section" id="usageSection" hidden>
+
+                <div class="admin-section-heading">
+                    <div>
+                        <span class="section-eyebrow">USAGE</span>
+                        <h2>App Usage</h2>
+                    </div>
+                </div>
+
+                <div class="usage-card">
+
+                    <div class="usage-today" id="usageToday">
+                        <div><strong id="usageOpens">0</strong><span>Opens today</span></div>
+                        <div><strong id="usageNext">0</strong><span>Next clicks today</span></div>
+                    </div>
+
+                    <table class="usage-table" id="usageTable">
+                        <thead>
+                            <tr><th>Last 7 days</th><th>Opens</th><th>Next</th></tr>
+                        </thead>
+                        <tbody id="usageRows"></tbody>
+                    </table>
+
+                    <p class="usage-note" id="usageError" hidden></p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ========================================
                  FOOTER ACTIONS
             ======================================== -->
 
@@ -785,6 +819,7 @@
 
 
     <script src="./admin.js"></script>
+    <script src="./admin-usage.js"></script>
 
 </body>
 

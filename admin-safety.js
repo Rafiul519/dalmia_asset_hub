@@ -93,7 +93,7 @@ function render(tips) {
         const meta = document.createElement("div");
         meta.className = "history-meta";
         meta.textContent =
-            `~ ${tip.author_name} · ${formatTime(tip.created_at)}`;
+            `~ ${tip.author_name} · ${formatTime(tip.created_at)} · ♥ ${tip.like_count || 0}`;
 
         main.append(summary, meta);
 
@@ -161,7 +161,7 @@ async function loadTips() {
 /* ---------- events ---------- */
 
 tipText.addEventListener("input", () => {
-    tipCounter.textContent = `${tipText.value.length} / 1000`;
+    tipCounter.textContent = `${tipText.value.length} / 1500`;
 });
 
 tipForm.addEventListener("submit", async (event) => {
@@ -195,7 +195,7 @@ tipForm.addEventListener("submit", async (event) => {
         }
 
         tipText.value = "";
-        tipCounter.textContent = "0 / 1000";
+        tipCounter.textContent = "0 / 1500";
         showToast("Safety tip added.");
         await loadTips();
 

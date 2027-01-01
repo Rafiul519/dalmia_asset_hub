@@ -2,7 +2,7 @@
    SHARE AS IMAGE
    Draws a clean specification card on a canvas (in the phone itself, no
    server, no library) and hands the PNG to the share sheet.
-   Loaded only on the Asset Details page, after the page is ready.
+   Loaded only when needed: Asset Details page and the home Safety Tip card.
    ========================================= */
 
 (function () {
@@ -456,23 +456,15 @@
 
 
     /* returns "shared", "cancelled" or "downloaded" */
-    window.shareAssetImage = async function (equipment) {
+    async function shareCanvas(canvas, fileName, title, text) {
 
-        const canvas = await buildCanvas(equipment);
         const blob = await toBlob(canvas);
 
         if (!blob) {
             throw new Error("Could not create the image.");
         }
 
-        const tag =
-            String(equipment.tag_number || "asset")
-                .replace(/[^A-Za-z0-9_-]+/g, "_");
-
-        const file = new File([blob], `${tag}.png`, { type: "image/png" });
-
-        const text =
-            `${equipment.tag_number || ""} - ${equipment.equipment_name || ""}\n${window.location.href}`;
+        const file = new File([blob], fileName, { type: "image/png" });
 
         if (
             navigator.canShare &&
@@ -483,7 +475,7 @@
 
                 await navigator.share({
                     files: [file],
-                    title: String(equipment.tag_number || "Asset"),
+                    title,
                     text
                 });
 
@@ -513,8 +505,220 @@
 
         return "downloaded";
 
+    }
+
+
+    window.shareAssetImage = async function (equipment) {
+
+        const canvas = await buildCanvas(equipment);
+
+        const tag =
+            String(equipment.tag_number || "asset")
+                .replace(/[^A-Za-z0-9_-]+/g, "_");
+
+        const text =
+            `${equipment.tag_number || ""} - ${equipment.equipment_name || ""}\n${window.location.href}`;
+
+        return shareCanvas(
+            canvas,
+            `${tag}.png`,
+            String(equipment.tag_number || "Asset"),
+            text
+        );
+
+    };
+
+
+    /* ---------- safety tip image ---------- */
+
+    const TIP_SIZE = 36;
+    const TIP_LINE = 56;
+
+    const tipFont = (bold) => `${bold ? 800 : 500} ${TIP_SIZE}px ${FONT}`;
+
+    /* tip text -> lines of [{text, bold}] that fit the width */
+    function layoutTip(ctx, text, maxWidth) {
+
+        const lines = [];
+
+        String(text).split("\n").forEach((paragraph) => {
+
+            let line = [];
+            let width = 0;
+
+            const push = () => {
+                lines.push(line);
+                line = [];
+                width = 0;
+            };
+
+            paragraph.split(/\*([^*\n]+)\*/).forEach((part, i) => {
+
+                const bold = i % 2 === 1;
+
+                ctx.font = tipFont(bold);
+
+                part.split(/(\s+)/).forEach((token) => {
+
+                    if (!token) { return; }
+
+                    const space = /^\s+$/.test(token);
+
+                    if (space && !line.length) { return; }
+
+                    let w = ctx.measureText(token).width;
+
+                    if (width + w > maxWidth && line.length) {
+                        push();
+                        if (space) { return; }
+                    }
+
+                    // one very long word: cut it into pieces
+                    let word = token;
+
+                    while (!space && ctx.measureText(word).width > maxWidth) {
+                        const chars = Array.from(word);
+                        let n = chars.length - 1;
+
+                        while (n > 1 && ctx.measureText(chars.slice(0, n).join("")).width > maxWidth) {
+                            n -= 1;
+                        }
+
+                        line.push({ text: chars.slice(0, n).join(""), bold });
+                        push();
+                        word = chars.slice(n).join("");
+                    }
+
+                    w = ctx.measureText(word).width;
+                    line.push({ text: word, bold });
+                    width += w;
+
+                });
+
+            });
+
+            lines.push(line);
+
+        });
+
+        return lines;
+
+    }
+
+
+    async function buildTipCanvas(tip) {
+
+        try {
+            if (document.fonts && document.fonts.ready) {
+                await document.fonts.ready;
+            }
+        } catch (e) { /* ignore */ }
+
+        const logo = await loadLogo();
+        const measure = document.createElement("canvas").getContext("2d");
+        const textWidth = CARD_W - INNER * 2;
+        const lines = layoutTip(measure, tip.text, textWidth);
+        const centered = String(tip.text).indexOf("\n") === -1;
+
+        const textHeight = lines.reduce(
+            (sum, line) => sum + (line.length ? TIP_LINE : TIP_LINE * 0.7),
+            0
+        );
+
+        const cardH = 150 + textHeight + 120;
+        const footH = 96;
+        const H = PAD + cardH + 24 + footH;
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = W;
+        canvas.height = Math.round(H);
+
+        const ctx = canvas.getContext("2d");
+
+        ctx.fillStyle = "#F6F8F7";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#fffdf8";
+        roundRect(ctx, CARD_X, PAD, CARD_W, cardH, 32);
+        ctx.fill();
+
+        ctx.strokeStyle = "#eee5cf";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.textBaseline = "alphabetic";
+        ctx.fillStyle = "#a8731a";
+        ctx.font = `800 26px ${FONT}`;
+        spacedText(ctx, "💧 DAILY KNOWLEDGE", W / 2, PAD + 78, 4, "center");
+
+        let y = PAD + 150;
+
+        ctx.fillStyle = "#2b2f2d";
+        ctx.textAlign = "left";
+
+        lines.forEach((line) => {
+
+            if (!line.length) {
+                y += TIP_LINE * 0.7;
+                return;
+            }
+
+            const widths = line.map((piece) => {
+                ctx.font = tipFont(piece.bold);
+                return ctx.measureText(piece.text).width;
+            });
+
+            let x = centered
+                ? (W - widths.reduce((a, b) => a + b, 0)) / 2
+                : CARD_X + INNER;
+
+            line.forEach((piece, i) => {
+                ctx.font = tipFont(piece.bold);
+                ctx.fillText(piece.text, x, y + TIP_SIZE);
+                x += widths[i];
+            });
+
+            y += TIP_LINE;
+
+        });
+
+        if (tip.author) {
+            ctx.fillStyle = "#7a7f7c";
+            ctx.font = `italic 500 30px ${FONT}`;
+            ctx.textAlign = "right";
+            ctx.fillText(`~ ${tip.author}`, CARD_X + CARD_W - INNER, PAD + cardH - 48);
+        }
+
+        const fy = PAD + cardH + 24;
+
+        if (logo) {
+            ctx.drawImage(logo, CARD_X, fy + 14, 48, 48 * (logo.height / logo.width));
+        }
+
+        ctx.fillStyle = "#17231f";
+        ctx.font = `800 25px ${FONT}`;
+        spacedText(ctx, "DALMIA ASSET HUB", CARD_X + (logo ? 62 : 0), fy + 46, 1.5, "left");
+
+        return canvas;
+
+    }
+
+
+    window.shareTipImage = async function (tip) {
+
+        const canvas = await buildTipCanvas(tip);
+
+        return shareCanvas(
+            canvas,
+            "daily-knowledge.png",
+            "Daily Knowledge",
+            `Daily Knowledge - Dalmia Asset Hub\n${window.location.origin}/`
+        );
+
     };
 
     window.__buildAssetShareCanvas = buildCanvas;   // used for testing
+    window.__buildTipShareCanvas = buildTipCanvas;
 
 })();

@@ -582,7 +582,7 @@ function escapeHtml(value) {
 
 
 /* =========================================
-   HOME INFO: search counter + safety tip
+   HOME INFO: search counter + safety tip (card itself: tip-card.js)
    One small call after the page has loaded (idle time). It also wakes up
    the server/database, so the first search is faster. Last values are kept
    in localStorage (a few bytes) so the page shows them instantly next time.
@@ -590,9 +590,6 @@ function escapeHtml(value) {
 
 const searchCountPill = document.getElementById("searchCountPill");
 const searchCountText = document.getElementById("searchCountText");
-const safetySection = document.getElementById("safetySection");
-const safetyTipText = document.getElementById("safetyTipText");
-const safetyTipAuthor = document.getElementById("safetyTipAuthor");
 
 const HOME_INFO_KEY = "plantAssetHomeInfo";
 
@@ -642,47 +639,12 @@ function syncSearchCount(total) {
 }
 
 
-/* *text* -> bold, new lines kept. Built with DOM nodes (no innerHTML = safe). */
-function fillFormattedText(el, text) {
-    el.textContent = "";
-    const parts = String(text).split(/\*([^*\n]+)\*/);
-    parts.forEach((part, i) => {
-        if (!part) { return; }
-        if (i % 2 === 1) {
-            const strong = document.createElement("strong");
-            strong.textContent = part;
-            el.appendChild(strong);
-        } else {
-            el.appendChild(document.createTextNode(part));
-        }
-    });
-}
-
-function renderSafetyTip(tip) {
-
-    if (!safetySection || !tip || !tip.text) {
-        return;
-    }
-
-    fillFormattedText(safetyTipText, tip.text);
-    safetyTipText.classList.toggle("multiline", tip.text.indexOf("\n") !== -1);
-    safetyTipAuthor.textContent = tip.author ? `~ ${tip.author}` : "";
-    safetySection.hidden = false;
-
-}
-
-
-function saveHomeInfo(tip) {
+function saveHomeInfo() {
 
     try {
-        const old = JSON.parse(localStorage.getItem(HOME_INFO_KEY) || "{}");
-
         localStorage.setItem(
             HOME_INFO_KEY,
-            JSON.stringify({
-                total: searchCountValue,
-                tip: tip === undefined ? old.tip : tip
-            })
+            JSON.stringify({ total: searchCountValue })
         );
     } catch (e) { /* storage not available: ignore */ }
 
@@ -698,8 +660,6 @@ try {
             searchCountValue = saved.total;
             renderSearchCount(false);
         }
-
-        renderSafetyTip(saved.tip);
     }
 } catch (e) { /* ignore */ }
 
@@ -711,7 +671,7 @@ window.addEventListener("load", () => {
         try {
 
             const response = await fetch(
-                `${API_BASE_URL}/api/home-info`,
+                `${API_BASE_URL}/api/home-info${window.TipCard ? window.TipCard.openQuery() : ""}`,
                 { cache: "no-store" }
             );
 
@@ -728,13 +688,9 @@ window.addEventListener("load", () => {
                 }
             }
 
-            if (data.tip && data.tip.text) {
-                renderSafetyTip(data.tip);
-            } else if (safetySection) {
-                safetySection.hidden = true;
+            if (window.TipCard) {
+                window.TipCard.update(data);
             }
-
-            saveHomeInfo(data.tip || null);
 
         } catch (e) { /* offline or server busy: keep what is shown */ }
 

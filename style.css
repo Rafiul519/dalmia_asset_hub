@@ -1847,61 +1847,40 @@ border: 1px solid var(--border);
     display: none;
 }
 
-.safety-card {
-    padding: 16px 18px;
-
-    border-radius: 14px;
-
-    background: #fffdf8;
-    border: 1px solid #eee5cf;
-
-    text-align: center;
-}
-
-.safety-card small {
-    display: block;
-
-    margin-bottom: 8px;
-
-    color: #a8731a;
-
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-}
-
-.safety-card p {
-    margin: 0;
-
-    color: #2b2f2d;
-
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.5;
-
-    overflow-wrap: anywhere;
-    white-space: pre-line;
-}
-
-.safety-card p.multiline {
-    text-align: left;
-}
-
-.safety-card p strong {
-    font-weight: 800;
-}
-
-.safety-card span {
-    display: block;
-
-    margin-top: 8px;
-
-    color: #7a7f7c;
-
-    font-size: 13px;
-    font-style: italic;
-    text-align: right;
-}
+/* ===== SAFETY TIP CARD ===== */
+.safety-card{padding:0;text-align:left;overflow:hidden;border-radius:14px;background:#fffdf8;border:1px solid #eee5cf}
+.safety-body{padding:16px 18px 0}
+.safety-body small{display:block;text-align:center;margin-bottom:10px;color:#a8731a;font-size:10.5px;font-weight:800;letter-spacing:.14em}
+.safety-content{box-sizing:border-box;position:relative;max-height:min(52vh,380px);overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:#d9cfb4 transparent;padding-bottom:14px;
+  transition:height .32s cubic-bezier(.4,0,.2,1)}
+.safety-content::-webkit-scrollbar{width:4px}
+.safety-content::-webkit-scrollbar-thumb{background:#d9cfb4;border-radius:4px}
+.safety-content.has-more{-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),transparent);mask-image:linear-gradient(#000 calc(100% - 34px),transparent)}
+.safety-tip-text{color:#2b2f2d;font-size:15px;font-weight:500;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere;text-align:left}
+.safety-tip-text strong{font-weight:800}
+.safety-tip-text.center{text-align:center}
+.safety-content.animating{overflow:hidden}
+.safety-tip-text.ghost{position:absolute;left:0;right:0;pointer-events:none;animation:slipOut .32s cubic-bezier(.4,0,.2,1) forwards}
+.safety-tip-text.in{animation:slipIn .32s cubic-bezier(.4,0,.2,1) both}
+@keyframes slipOut{to{opacity:0;transform:translateX(-100%)}}
+@keyframes slipIn{from{opacity:0;transform:translateX(100%)}to{opacity:1;transform:none}}
+.safety-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-top:1px solid #eee5cf;background:#fffdf8}
+.safety-card .safety-footer .safety-author{margin:0;min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8a8f8c;font-size:14px;font-style:italic;text-align:left}
+.safety-actions{display:flex;gap:7px;flex:0 0 auto}
+.safety-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid #e9dfc4;border-radius:9px;background:#fff;box-shadow:0 1px 2px rgba(120,95,30,.10);color:#2b2f2d;font-size:13px;font-weight:600;line-height:1;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.safety-btn svg{width:15px;height:15px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.safety-btn:active{background:#f6efdc;transform:scale(.97)}
+.safety-btn.liked{color:#c83333}
+.safety-btn.liked svg{fill:#c83333;stroke:#c83333;animation:heartPop .35s ease}
+@keyframes heartPop{0%{transform:scale(1)}45%{transform:scale(1.4)}100%{transform:scale(1)}}
+#safetyNext svg{animation:nudge 2.6s ease-in-out infinite}
+@keyframes nudge{0%,70%,100%{transform:translateX(0)}82%{transform:translateX(3px)}}
+@media (max-width:359px){.safety-btn .lbl{display:none}.safety-btn{padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){.safety-tip-text.ghost,.safety-tip-text.in,.safety-btn.liked svg,#safetyNext svg{animation:none}.safety-content{transition:none}}
+.safety-btn[hidden]{display:none}
+.safety-btn:disabled{opacity:.6}
+#safetyLikeCount{font-variant-numeric:tabular-nums;min-width:1ch}
 
 @media (prefers-reduced-motion: reduce) {
     .search-count-pill i,

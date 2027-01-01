@@ -353,9 +353,18 @@
 
             <section class="safety-section" id="safetySection" hidden>
                 <div class="safety-card">
-                    <small>SAFETY TIP OF THE DAY</small>
-                    <p id="safetyTipText"></p>
-                    <span id="safetyTipAuthor"></span>
+                    <div class="safety-body">
+                        <small>💧 DAILY KNOWLEDGE</small>
+                        <div class="safety-content" id="safetyContent"><div class="safety-tip-text" id="safetyTipText"></div></div>
+                    </div>
+                    <div class="safety-footer">
+                        <span class="safety-author" id="safetyTipAuthor"></span>
+                        <div class="safety-actions">
+                            <button type="button" class="safety-btn" id="safetyLike" aria-label="Like"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span id="safetyLikeCount">0</span></button>
+                            <button type="button" class="safety-btn" id="safetyShare" aria-label="Share"><svg viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v14"/></svg><span class="lbl">Share</span></button>
+                            <button type="button" class="safety-btn" id="safetyNext" aria-label="Next tip"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg><span class="lbl">Next</span></button>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -541,6 +550,7 @@
          JAVASCRIPT
     ========================== -->
 
+    <script src="./tip-card.js" defer></script>
     <script src="./app.js" defer></script>
     <script src="./pwa.js" defer></script>
 

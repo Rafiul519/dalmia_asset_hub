@@ -890,3 +890,77 @@ select:focus-visible {
 [data-super-only][hidden] {
     display: none !important;
 }
+
+
+/* ========================================
+   USAGE CARD
+======================================== */
+
+.usage-card {
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+}
+
+.usage-today {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.usage-today[hidden],
+.usage-table[hidden] {
+    display: none;
+}
+
+.usage-today div {
+    padding: 14px;
+    border-radius: 12px;
+    background: #f4f8f6;
+}
+
+.usage-today strong {
+    display: block;
+    color: #16745a;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.usage-today span {
+    color: #65727d;
+    font-size: 12px;
+}
+
+.usage-table {
+    width: 100%;
+    margin-top: 14px;
+    border-collapse: collapse;
+    font-size: 13px;
+    color: #0b1724;
+}
+
+.usage-table th,
+.usage-table td {
+    padding: 8px 4px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    text-align: right;
+}
+
+.usage-table th:first-child,
+.usage-table td:first-child {
+    text-align: left;
+}
+
+.usage-table th {
+    color: #65727d;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.usage-note {
+    margin: 0;
+    color: #65727d;
+    font-size: 13px;
+}
