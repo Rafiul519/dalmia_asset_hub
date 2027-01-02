@@ -1820,13 +1820,24 @@ border: 1px solid var(--border);
 
     background: #0b6e4f;
 
+    position: relative;
+}
+
+/* the pulse ring: only transform + opacity, so the screen is not repainted */
+.search-count-pill i::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #0b6e4f;
+    opacity: 0;
     animation: countPulse 2s ease-out infinite;
 }
 
 @keyframes countPulse {
-    0%   { box-shadow: 0 0 0 0 rgba(11, 110, 79, 0.45); }
-    70%  { box-shadow: 0 0 0 7px rgba(11, 110, 79, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(11, 110, 79, 0); }
+    0%   { transform: scale(1); opacity: 0.45; }
+    70%  { transform: scale(3); opacity: 0; }
+    100% { transform: scale(3); opacity: 0; }
 }
 
 .search-count-pill.tick {
@@ -1851,20 +1862,21 @@ border: 1px solid var(--border);
 .safety-card{padding:0;text-align:left;overflow:hidden;border-radius:14px;background:#fffdf8;border:1px solid #eee5cf}
 .safety-body{padding:16px 18px 0}
 .safety-body small{display:block;text-align:center;margin-bottom:10px;color:#a8731a;font-size:10.5px;font-weight:800;letter-spacing:.14em}
-.safety-content{box-sizing:border-box;position:relative;max-height:min(52vh,380px);overflow-y:auto;overscroll-behavior:contain;
+.safety-content{box-sizing:border-box;position:relative;max-height:min(56vh,410px);overflow-x:hidden;overflow-y:auto;
   scrollbar-width:thin;scrollbar-color:#d9cfb4 transparent;padding-bottom:14px;
-  transition:height .32s cubic-bezier(.4,0,.2,1)}
+  touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .safety-content::-webkit-scrollbar{width:4px}
 .safety-content::-webkit-scrollbar-thumb{background:#d9cfb4;border-radius:4px}
-.safety-content.has-more{-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),transparent);mask-image:linear-gradient(#000 calc(100% - 34px),transparent)}
+.safety-body{position:relative}
+.safety-body::after{content:"";position:absolute;left:0;right:8px;bottom:0;height:34px;background:linear-gradient(rgba(255,253,248,0),#fffdf8);opacity:0;pointer-events:none}
+.safety-body.has-more::after{opacity:1}
 .safety-tip-text{color:#2b2f2d;font-size:15px;font-weight:500;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere;text-align:left}
 .safety-tip-text strong{font-weight:800}
 .safety-tip-text.center{text-align:center}
 .safety-content.animating{overflow:hidden}
-.safety-tip-text.ghost{position:absolute;left:0;right:0;pointer-events:none;animation:slipOut .32s cubic-bezier(.4,0,.2,1) forwards}
-.safety-tip-text.in{animation:slipIn .32s cubic-bezier(.4,0,.2,1) both}
-@keyframes slipOut{to{opacity:0;transform:translateX(-100%)}}
-@keyframes slipIn{from{opacity:0;transform:translateX(100%)}to{opacity:1;transform:none}}
+.safety-tip-text.ghost{position:absolute;left:0;right:0;pointer-events:none}
+.safety-burst{position:absolute;z-index:2;width:76px;height:76px;margin:-38px 0 0 -38px;pointer-events:none}
+.safety-burst svg{width:100%;height:100%;fill:#c83333;stroke:none;filter:drop-shadow(0 3px 8px rgba(200,51,51,.35))}
 .safety-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-top:1px solid #eee5cf;background:#fffdf8}
 .safety-card .safety-footer .safety-author{margin:0;min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8a8f8c;font-size:14px;font-style:italic;text-align:left}
 .safety-actions{display:flex;gap:7px;flex:0 0 auto}
@@ -1874,16 +1886,14 @@ border: 1px solid var(--border);
 .safety-btn.liked{color:#c83333}
 .safety-btn.liked svg{fill:#c83333;stroke:#c83333;animation:heartPop .35s ease}
 @keyframes heartPop{0%{transform:scale(1)}45%{transform:scale(1.4)}100%{transform:scale(1)}}
-#safetyNext svg{animation:nudge 2.6s ease-in-out infinite}
-@keyframes nudge{0%,70%,100%{transform:translateX(0)}82%{transform:translateX(3px)}}
 @media (max-width:359px){.safety-btn .lbl{display:none}.safety-btn{padding:7px 9px}}
-@media (prefers-reduced-motion:reduce){.safety-tip-text.ghost,.safety-tip-text.in,.safety-btn.liked svg,#safetyNext svg{animation:none}.safety-content{transition:none}}
+@media (prefers-reduced-motion:reduce){.safety-btn.liked svg{animation:none}}
 .safety-btn[hidden]{display:none}
 .safety-btn:disabled{opacity:.6}
 #safetyLikeCount{font-variant-numeric:tabular-nums;min-width:1ch}
 
 @media (prefers-reduced-motion: reduce) {
-    .search-count-pill i,
+    .search-count-pill i::after,
     .search-count-pill.tick {
         animation: none;
     }

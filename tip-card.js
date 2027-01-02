@@ -2,6 +2,8 @@
    SAFETY TIP CARD (home page)
    - Shows one tip. The next 3 are already on the phone, so "Next" never waits.
    - Like: every tip has its own count. The choice resets on Next / reopen.
+     Double-tap on the text also likes (never unlikes).
+   - Swipe left = next tip, swipe right = previous tip. Up/down scroll stays normal.
    - Counts app opens (max 3 per minute) and Next clicks (max 10 per minute).
    Loaded before app.js; app.js calls TipCard.update() with /api/home-info.
    ========================================= */
@@ -23,7 +25,8 @@
     const BUFFER = 4;              // the tip on show + next 3
 
     let queue = [];                // queue[0] is on show
-    let seen = [];                 // dropped tips, only used when offline
+    let seen = [];                 // tips already looked at (for "previous")
+    let startTip = null;           // the server's current tip: shown first on reopen
     let total = 0;
     let view = null;               // { tip, liked, sent } for the tip on show
     let touched = false;           // user already used Like / Next
@@ -31,6 +34,8 @@
     let filling = false;
     let likeTimer = null;
     let endAnimation = null;
+    let press = null;              // finger / mouse on the text
+    let lastTap = null;
     let pendingNext = 0;
 
 
@@ -49,7 +54,7 @@
     }
 
     function save() {
-        store(TIPS_KEY, { tips: queue.slice(0, BUFFER), total });
+        store(TIPS_KEY, { tips: queue.slice(0, BUFFER), total, start: startTip });
     }
 
 
@@ -132,9 +137,16 @@
     }
 
     function markMore() {
-        content.classList.toggle(
+        content.parentElement.classList.toggle(
             "has-more",
             content.scrollHeight - content.scrollTop - content.clientHeight > 6
+        );
+    }
+
+    function reducedMotion() {
+        return Boolean(
+            window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
         );
     }
 
@@ -164,18 +176,25 @@
 
     }
 
-    /* shows a tip; with "animate" the old one slides out while the new one slides in */
-    function show(tip, animate) {
+    /*
+     * Shows a tip. "dir" decides how it comes in:
+     *   "up"    old slides up, new comes from below (Next button)
+     *   "left"  swipe to the left (next)
+     *   "right" swipe to the right (previous)
+     *   null    no animation
+     * Old and new move at the same time, so there is never a blank gap.
+     */
+    function show(tip, dir, dragX) {
 
         if (endAnimation) {
             endAnimation();
         }
 
-        const still =
-            window.matchMedia &&
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const text = $("safetyTipText");
+        const from = dragX || 0;
 
-        if (!animate || still || section.hidden) {
+        if (!dir || reducedMotion() || section.hidden || !text.animate) {
+            text.style.transform = "";
             paint(tip);
             section.hidden = false;
             markMore();
@@ -184,45 +203,79 @@
 
         busy = true;
 
-        const text = $("safetyTipText");
         const oldHeight = content.offsetHeight;
 
         const ghost = text.cloneNode(true);
         ghost.removeAttribute("id");
-        ghost.classList.remove("in");
         ghost.classList.add("ghost");
-        ghost.style.top = `${-content.scrollTop}px`;
+        ghost.style.transform = "";
+        ghost.style.top = `${-content.scrollTop}px`;     // stays where it was
 
-        text.classList.remove("in");
+        text.style.transform = "";
         content.classList.add("animating");
-        content.style.transition = "none";
-        content.style.height = "auto";
-
         paint(tip);
-        content.classList.remove("has-more");
+        content.parentElement.classList.remove("has-more");
         content.appendChild(ghost);
 
         const newHeight = content.offsetHeight;
+        const options = {
+            duration: 300,
+            easing: "cubic-bezier(.22,.61,.36,1)",
+            fill: "both"
+        };
 
-        content.style.height = `${oldHeight}px`;
-        void content.offsetHeight;
-        content.style.transition = "";
-        content.style.height = `${newHeight}px`;
-        text.classList.add("in");
+        let outEnd;
+        let inStart;
+        let outStart = `translate3d(${from}px,0,0) scale(1)`;
+
+        if (dir === "up") {
+            outEnd = "translate3d(0,-64px,0) scale(.985)";
+            inStart = "translate3d(0,64px,0)";
+        } else {
+            const side = dir === "left" ? -100 : 100;
+            outEnd = `translate3d(${side}%,0,0) scale(.985)`;
+            inStart = `translate3d(calc(${-side}% + ${from}px),0,0)`;
+        }
+
+        const animations = [
+            ghost.animate(
+                [
+                    { transform: outStart, opacity: 1 },
+                    { transform: outEnd, opacity: 0 }
+                ],
+                options
+            ),
+            text.animate(
+                [
+                    { transform: inStart, opacity: 0 },
+                    { transform: "translate3d(0,0,0)", opacity: 1 }
+                ],
+                options
+            ),
+            content.animate(
+                [
+                    { height: `${oldHeight}px` },
+                    { height: `${newHeight}px` }
+                ],
+                { duration: options.duration, easing: options.easing }
+            )
+        ];
+
+        let timer = null;
 
         const done = () => {
             clearTimeout(timer);
             ghost.remove();
-            text.classList.remove("in");
+            animations.forEach((animation) => animation.cancel());
             content.classList.remove("animating");
-            content.style.height = "";
             endAnimation = null;
             busy = false;
             markMore();
         };
 
-        const timer = setTimeout(done, 340);
         endAnimation = done;
+        animations[1].onfinish = done;
+        timer = setTimeout(done, 500);   // in case the tab is in the background
 
     }
 
@@ -262,7 +315,6 @@
                     }
                 });
 
-                seen = seen.filter((s) => !queue.some((q) => q.id === s.id));
                 save();
 
             }
@@ -297,6 +349,10 @@
 
         view.sent += delta;
         view.tip.likes = Math.max(0, Number(view.tip.likes || 0) + delta);
+
+        if (startTip && startTip !== view.tip && startTip.id === view.tip.id) {
+            startTip.likes = view.tip.likes;
+        }
         save();
         send(`/api/safety-tips/${view.tip.id}/like`, { delta });
 
@@ -315,13 +371,18 @@
             seen = [];
             total = 0;
             view = null;
+            startTip = null;
             section.hidden = true;
             save();
             return;
         }
 
         total = data.total_tips || tips.length;
-        seen = [];
+        startTip = tips[0];
+
+        if (!touched) {
+            seen = [];
+        }
 
         const shown = view && view.tip;
 
@@ -348,7 +409,7 @@
         } else {
 
             queue = tips.slice(0, BUFFER);
-            show(queue[0], Boolean(shown));
+            show(queue[0], shown ? "up" : null);
 
         }
 
@@ -358,7 +419,67 @@
     }
 
 
-    /* ---------- events ---------- */
+    /* ---------- like ---------- */
+
+    function queueLike() {
+        clearTimeout(likeTimer);
+        likeTimer = setTimeout(flushLike, 2000);
+    }
+
+    // big heart that pops where the text was double-tapped
+    function burst(x, y) {
+
+        const host = content.parentElement;
+
+        if (reducedMotion() || !host.animate) {
+            return;
+        }
+
+        const box = host.getBoundingClientRect();
+        const heart = document.createElement("span");
+
+        heart.className = "safety-burst";
+        heart.setAttribute("aria-hidden", "true");
+        heart.style.left = `${x - box.left}px`;
+        heart.style.top = `${y - box.top}px`;
+        heart.appendChild(likeButton.querySelector("svg").cloneNode(true));
+        host.appendChild(heart);
+
+        const animation = heart.animate(
+            [
+                { transform: "translate3d(0,0,0) scale(.3)", opacity: 0 },
+                { transform: "translate3d(0,0,0) scale(1.15)", opacity: 0.95, offset: 0.3 },
+                { transform: "translate3d(0,0,0) scale(1)", opacity: 0.9, offset: 0.6 },
+                { transform: "translate3d(0,-30px,0) scale(.9)", opacity: 0 }
+            ],
+            { duration: 650, easing: "ease-out", fill: "forwards" }
+        );
+
+        const remove = () => heart.remove();
+
+        animation.onfinish = remove;
+        setTimeout(remove, 900);
+
+    }
+
+    // double-tap only likes, it never removes a like
+    function doubleTap(x, y) {
+
+        if (!view || !view.tip.id) {
+            return;
+        }
+
+        touched = true;
+
+        if (!view.liked) {
+            view.liked = true;
+            paintLike();
+            queueLike();
+        }
+
+        burst(x, y);
+
+    }
 
     likeButton.addEventListener("click", () => {
 
@@ -367,24 +488,31 @@
         touched = true;
         view.liked = !view.liked;
         paintLike();
-
-        clearTimeout(likeTimer);
-        likeTimer = setTimeout(flushLike, 2000);
+        queueLike();
 
     });
 
-    nextButton.addEventListener("click", () => {
 
-        if (busy || !view) { return; }
+    /* ---------- next / previous ---------- */
+
+    // returns false when there is nothing to move to
+    function goNext(dir, dragX) {
+
+        if (busy || !view || total <= 1) { return false; }
 
         // offline and the buffer is used up: go round the tips already seen
         if (queue.length < 2) {
-            queue = queue.concat(seen.splice(0));
+
+            queue = queue.concat(
+                seen.filter((s) => !queue.some((q) => q.id === s.id))
+            );
+            seen = [];
 
             if (queue.length < 2) {
                 fill();
-                return;
+                return false;
             }
+
         }
 
         touched = true;
@@ -392,13 +520,13 @@
 
         const old = queue.shift();
 
+        seen = seen.concat(old).slice(-20);
+
         if (total <= queue.length + 1) {
             queue.push(old);          // every tip is already here
-        } else {
-            seen = seen.concat(old).slice(-20);
         }
 
-        show(queue[0], true);
+        show(queue[0], dir, dragX);
         save();
         fill();
 
@@ -410,7 +538,195 @@
             }
         }
 
+        return true;
+
+    }
+
+    function goPrevious(dragX) {
+
+        if (busy || !view || total <= 1) { return false; }
+
+        const allHere = total <= queue.length;
+
+        // with many tips, only tips already looked at can be shown again
+        if (!allHere && !seen.length) { return false; }
+
+        touched = true;
+        flushLike();
+
+        if (allHere) {
+            queue.unshift(queue.pop());
+            seen.pop();
+        } else {
+            const previous = seen.pop();
+
+            queue = [previous]
+                .concat(queue.filter((q) => q.id !== previous.id))
+                .slice(0, BUFFER);
+        }
+
+        show(queue[0], "right", dragX);
+        save();
+        fill();
+
+        return true;
+
+    }
+
+    nextButton.addEventListener("click", () => {
+
+        const arrow = nextButton.querySelector("svg");
+
+        if (arrow.animate && !reducedMotion()) {
+            arrow.animate(
+                [
+                    { transform: "translateX(0)" },
+                    { transform: "translateX(4px)" },
+                    { transform: "translateX(0)" }
+                ],
+                { duration: 260, easing: "ease-out" }
+            );
+        }
+
+        goNext("up");
+
     });
+
+
+    /* ---------- finger gestures on the text ---------- */
+
+    function springBack() {
+
+        const text = $("safetyTipText");
+        const now = text.style.transform;
+
+        text.style.transform = "";
+
+        if (now && text.animate && !reducedMotion()) {
+            text.animate(
+                [{ transform: now }, { transform: "translate3d(0,0,0)" }],
+                { duration: 200, easing: "ease-out" }
+            );
+        }
+
+    }
+
+    content.addEventListener("pointerdown", (event) => {
+
+        if (!event.isPrimary || event.button > 0) { return; }
+
+        press = {
+            id: event.pointerId,
+            x: event.clientX,
+            y: event.clientY,
+            time: Date.now(),
+            moved: 0,
+            swiping: false,
+            vertical: false
+        };
+
+    });
+
+    content.addEventListener("pointermove", (event) => {
+
+        if (!press || event.pointerId !== press.id) { return; }
+
+        // mouse button was released outside the card
+        if (event.pointerType === "mouse" && !(event.buttons & 1)) {
+            if (press.swiping) { springBack(); }
+            press = null;
+            return;
+        }
+
+        const dx = event.clientX - press.x;
+        const dy = event.clientY - press.y;
+
+        press.moved = Math.max(press.moved, Math.hypot(dx, dy));
+
+        if (!press.swiping) {
+
+            if (press.vertical || busy) { return; }
+
+            if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+                press.swiping = true;
+
+                try {
+                    content.setPointerCapture(press.id);
+                } catch (e) { /* ignore */ }
+
+            } else {
+
+                if (Math.abs(dy) > 14 && Math.abs(dy) >= Math.abs(dx)) {
+                    press.vertical = true;      // this one is a scroll
+                }
+
+                return;
+
+            }
+
+        }
+
+        // the text follows the finger a little
+        $("safetyTipText").style.transform = `translate3d(${dx * 0.28}px,0,0)`;
+
+    });
+
+    content.addEventListener("pointerup", (event) => {
+
+        if (!press || event.pointerId !== press.id) { return; }
+
+        const done = press;
+        press = null;
+
+        if (done.swiping) {
+
+            const dx = event.clientX - done.x;
+            let moved = false;
+
+            if (Math.abs(dx) >= 50) {
+                moved = dx < 0
+                    ? goNext("left", dx * 0.28)
+                    : goPrevious(dx * 0.28);
+            }
+
+            if (!moved) { springBack(); }
+
+            lastTap = null;
+            return;
+
+        }
+
+        // a tap: short and almost still
+        const now = Date.now();
+
+        if (done.moved >= 10 || now - done.time >= 300) {
+            lastTap = null;
+            return;
+        }
+
+        if (
+            lastTap &&
+            now - lastTap.time < 300 &&
+            Math.hypot(event.clientX - lastTap.x, event.clientY - lastTap.y) < 40
+        ) {
+            lastTap = null;
+            doubleTap(event.clientX, event.clientY);
+        } else {
+            lastTap = { time: now, x: event.clientX, y: event.clientY };
+        }
+
+    });
+
+    // the browser took the gesture for scrolling
+    content.addEventListener("pointercancel", () => {
+
+        if (press && press.swiping) { springBack(); }
+
+        press = null;
+        lastTap = null;
+
+    });
+
 
     let shareScript = null;
 
@@ -483,8 +799,17 @@
         queue = saved.tips.filter((tip) => tip && tip.text);
         total = saved.total || queue.length;
 
+        // start with the server's current tip, so nothing swaps after opening
+        startTip = saved.start && saved.start.text ? saved.start : null;
+
+        if (startTip) {
+            queue = [startTip]
+                .concat(queue.filter((tip) => tip.id !== startTip.id))
+                .slice(0, BUFFER);
+        }
+
         if (queue.length) {
-            show(queue[0], false);
+            show(queue[0], null);
         }
     }
 
